@@ -26,7 +26,7 @@ If your USB Wi-Fi dongle uses an already-supported chipset (`RTL8812BU`/`RTL8822
 
 - **100% Pure Rust**: Please avoid introducing C/C++ build dependencies (`cc`, `bindgen`, native OpenSSL/libusb).
 - **Hardware Abstraction**: All new chipset drivers should implement `radio_phy::RadioPhy` in their own crate under `crates/`.
-- **License**: All contributions are licensed under `GPL-2.0-or-later`.
+- **License**: All contributions are licensed under `GPL-2.0-only`.
 
 ## Translations & Documentation
 

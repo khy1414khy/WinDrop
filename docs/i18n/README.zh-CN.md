@@ -17,9 +17,9 @@
 
 **[⬇ 下载安装程序 (.exe)](../../../../releases)** · [便携版 (.zip)](../../../../releases) · [网站](../index.html) · [快速上手](#快速上手3-步)
 
-<img src="../assets/showcase-zh.png" alt="WinDrop Dynamic Island UI（简体中文）" width="100%" />
+<img src="../assets/showcase-zh.png" alt="WinDrop Dynamic Island-style UI（简体中文）" width="100%" />
 
-<sub>WinDrop 灵动岛界面 — 接收、发送与一键网卡配置</sub>
+<sub>WinDrop 灵动岛风格界面 — 接收、发送与一键网卡配置</sub>
 
 ### 真实工作流程
 
@@ -49,7 +49,7 @@
 </div>
 
 > **需要硬件，请先阅读。**
-> WinDrop 运行期间，需要一枚专用的 [Realtek USB 无线网卡](#支持的-usb-无线网卡62-个市售-id)插在电脑上。切换给 WinDrop 之后，这枚网卡只负责 AirDrop（不能当作上网网卡使用），直到你点击**恢复普通 Wi-Fi**——一键即可切换到兼容的 Windows Wi-Fi 驱动。电脑自身的有线网络 / Wi-Fi 连接完全不受影响。
+> WinDrop 运行期间，需要一枚专用的 [Realtek USB 无线网卡](#支持的-usb-无线网卡)插在电脑上。切换给 WinDrop 之后，这枚网卡只负责 AirDrop（不能当作上网网卡使用），直到你点击**恢复普通 Wi-Fi**——一键即可切换到兼容的 Windows Wi-Fi 驱动。电脑自身的有线网络 / Wi-Fi 连接完全不受影响。
 
 <sub>AirDrop、iPhone、iPad、Mac、iOS 和 Dynamic Island 是 Apple Inc. 的商标。WinDrop 是独立的开源项目，与 Apple 没有任何关联，也未获得 Apple 的认可或背书。</sub>
 
@@ -59,14 +59,14 @@
 
 在 iPhone 和电脑之间传文件的工具有很多。WinDrop 的不同之处在于：它用的就是 AirDrop 本身，而且直接运行在 Windows 上。
 
-| | **WinDrop** | LocalSend | KDE Connect | Intel Unison | `owl` + `opendrop` |
+| | **WinDrop** | LocalSend | KDE Connect | PairDrop | `owl` + `opendrop` |
 | :--- | :---: | :---: | :---: | :---: | :---: |
-| **iOS 原生共享表单**（iPhone 端无需装 App） | ✅ | ❌ 手机需装 App | ❌ 手机需装 App | ❌ 手机需装 App | ✅ |
-| **5 GHz AWDL 直连**（无需共用 Wi-Fi 路由器） | ✅ | ❌ 需同一局域网 | ❌ 需同一局域网 | ❌ 非 AWDL | ✅ |
-| **Windows 原生用户态**（无需虚拟机 / WSL） | ✅ | ✅ | ✅ | ✅ | ❌ Linux / macOS |
-| **一键内置驱动配置与还原** | ✅ | 不适用（不涉及无线驱动） | 不适用 | 不适用 | ❌ 需手动配置监听模式 |
-| **双向文件 + URL / 文本** | ✅ 文件双向 · URL / 文本为 iPhone → PC | ✅ | ✅ | ✅ 文件 | ✅ 文件 · URL 仅发送 |
-| **100% 纯 Rust** | ✅ | ❌ Dart / Flutter | ❌ C++ / Qt | ❌ 闭源 | ❌ C + Python |
+| **iOS 原生共享表单**（iPhone 端无需装 App） | ✅ | ❌ 手机需装 App | ❌ 手机需装 App | ❌ 需在 iPhone 上打开浏览器 | ✅ |
+| **5 GHz AWDL 直连**（无需共用 Wi-Fi 路由器） | ✅ | ❌ 需同一局域网 | ❌ 需同一局域网 | ❌ 需同一 Wi-Fi / 路由器 | ✅ |
+| **Windows 原生用户态**（无需虚拟机 / WSL） | ✅ | ✅ | ✅ | ✅ 在浏览器中运行 | ❌ Linux / macOS |
+| **一键内置驱动配置与还原** | ✅ | 不适用（不涉及无线驱动） | 不适用 | 不适用 — 无需网卡 | ❌ 需手动配置监听模式 |
+| **双向文件 + URL / 文本** | ✅ 文件双向 · URL / 文本为 iPhone → PC | ✅ | ✅ | ✅ | ✅ 文件 · URL 仅发送 |
+| **单文件原生程序（无需额外运行时）** | ✅ | 原生应用 | 原生应用 | 网页应用 | Python + C 构建 |
 
 代价在硬件上：其他 Windows 方案都不需要网卡，WinDrop 需要。如果你不介意在 iPhone 上装一个 App，并且双方在同一个局域网里，LocalSend 非常出色，也更简单。WinDrop 适合的场景是：你希望“共享表单 → 隔空投送”这条路径直接可用。
 
@@ -128,18 +128,30 @@ Windows 始终看不到任何网络适配器。这枚网卡只是一台被单个
 
 ---
 
-## 支持的 USB 无线网卡（62 个市售 ID）
+## 支持的 USB 无线网卡
 
-WinDrop 可识别取自 Linux 主线内核 ID 表的 **62 个 USB VID:PID**。在默认的 `--phy auto` 下，它优先使用 5 GHz 的 RTL8812BU/8822BU，找不到时回退到 2.4 GHz 的 RTL8188CU。
+WinDrop 支持 5 个已实机验证的双频系列（MT7921AU、RTL8832BU/8852BU、RTL8812AU、MT7612U/MT7662U、RTL8811CU/RTL8821CU）、代码移植的双频 RTL8812BU/8822BU 系列，以及仅 2.4 GHz 的 RTL8188CU 系列。
 
 **要获得实用的传输速度（3–4+ MB/s），请使用支持 5 GHz 的 USB Wi-Fi 网卡。** 仅支持 2.4 GHz 的网卡速度较慢，仅适合基础连通测试。
 
-这 62 个 ID 中，有 2 个在真实硬件上测试过。其余 60 个使用相同的芯片，仅凭 ID 匹配。
+| 芯片 | `--phy` | 频段 | 状态 | 备注 |
+| :--- | :--- | :--- | :--- | :--- |
+| **MediaTek MT7921AU** | `mt7921au` | 5 GHz + 2.4 GHz | ✅ 5 GHz 已实机验证 | 可选高速 Block Ack（测试版） |
+| **Realtek RTL8832BU / RTL8852BU** | `rtl8832bu` | 5 GHz + 2.4 GHz | ✅ 5 GHz 已实机验证 | 可选高速 Block Ack（测试版） |
+| **Realtek RTL8812AU** | `rtl8812au` | 5 GHz + 2.4 GHz | ✅ 5 GHz 已实机验证 | 同时驱动 RTL8821AU / RTL8811AU（见下方说明） |
+| **MediaTek MT7612U / MT7662U** | `mt7612u` | 5 GHz + 2.4 GHz | ✅ 5 GHz 已实机验证 | 固件可在运行时从磁盘加载 |
+| **Realtek RTL8811CU / RTL8821CU** | `rtl8821cu` | 5 GHz + 2.4 GHz | ✅ 5 GHz 已实机验证 | 1×1 双频 |
+| **Realtek RTL8812BU / RTL8822BU** | `rtl8812bu` | 5 GHz + 2.4 GHz | 🧪 5 GHz 代码移植 | 取自 `rtw8822bu.c` 的 **35** 个 ID；`0BDA:B812`（NEXI NX-AC1300）已确认在 Ch 36 / 44 / 6 上接收 |
+| **Realtek RTL8188CU / CUS / RU** | `rtl8188cu` | 仅 2.4 GHz（Ch 6） | ⚠️ 仅用于 2.4 GHz 测试 | 取自 `rtl8192cu` 的 **27** 个 ID；`0BDA:8176` 已验证 |
 
-| 芯片 | 频段 | ID 数 | ✅ 已实机验证 | 🔎 依据 Linux ID 表自动识别 |
-| :--- | :--- | :---: | :--- | :--- |
-| **Realtek RTL8812BU / RTL8822BU** | 5 GHz（优先）+ 2.4 GHz | **35** · 取自 `rtw8822bu.c` | `0BDA:B812` — NEXI NX-AC1300。已在 5 GHz Ch 36 / 44 和 2.4 GHz Ch 6 上确认实际接收。 | 另有 34 个：TP-Link Archer T3U / T4U v3、ASUS USB-AC55 B1 / AC58、D-Link DWA-181 / 182、Netgear A6150、Edimax EW-7822ULC 等 |
-| **Realtek RTL8188CU / CUS / RU** | 2.4 GHz（Ch 6） | **27** · 取自 `rtl8192cu` | `0BDA:8176` — 通用 RTL8188CUS 802.11n 网卡。 | 另有 26 个：Edimax EW-7811Un、Netgear WNA1000M、D-Link DWA-121、Belkin F7D1102 等 |
+> **`--phy rtl8821au`** 使用 `rtl8812au-winusb` 驱动系列。RTL8821AU 是 RTL8812AU 的 1×1 兄弟芯片。
+
+下面是提供可展开 ID 列表的两个系列的市售示例。
+
+| 芯片 | ID 数 | ✅ 已实机验证 | 🔎 依据 Linux ID 表自动识别 |
+| :--- | :---: | :--- | :--- |
+| **Realtek RTL8812BU / RTL8822BU** | **35** · 取自 `rtw8822bu.c` | `0BDA:B812` — NEXI NX-AC1300。 | 另有 34 个：TP-Link Archer T3U / T4U v3、ASUS USB-AC55 B1 / AC58、D-Link DWA-181 / 182、Netgear A6150、Edimax EW-7822ULC 等 |
+| **Realtek RTL8188CU / CUS / RU** | **27** · 取自 `rtl8192cu` | `0BDA:8176` — 通用 RTL8188CUS 802.11n 网卡。 | 另有 26 个：Edimax EW-7811Un、Netgear WNA1000M、D-Link DWA-121、Belkin F7D1102 等 |
 
 > **看 ID，别看包装盒。** 厂商经常在芯片不同的多个硬件版本上沿用同一个型号名。请在 *设备管理器 → 属性 → 详细信息 → 硬件 Id* 中查看网卡的 VID:PID。如果某款自动识别的网卡能用（或不能用），请[告诉我们](../../../../issues/new/choose)。
 
@@ -197,18 +209,17 @@ WinDrop 可识别取自 Linux 主线内核 ID 表的 **62 个 USB VID:PID**。�
 
 ### 1. 获取 WinDrop
 
-**方式 A — 预编译发行版（[Releases](../../../../releases)）。** 每个带标签的版本都会发布**安装程序**（`WinDrop-<标签>-windows-x64-setup.exe`，推荐）和**便携版** zip（`WinDrop-<标签>-windows-x64-portable.zip`），以及 `SHA256SUMS.txt`。安装程序默认按当前用户安装，无需管理员权限；便携版解压后运行 `windrop-ui.exe` 即可。如果还没有发布任何版本，请使用方式 B。
-
+**方式 A — 预编译发行版（[Releases](../../../../releases)）。** 每个带标签的版本都会发布**安装程序**（`WinDrop-<标签>-windows-x64-setup.exe`，推荐）和**便携版** zip（`WinDrop-<标签>-windows-x64-portable.zip`），以及 `SHA256SUMS.txt`。安装程序默认按当前用户安装，无需管理员权限；便携版解压后运行 `windrop-ui.exe` 即可。
 > **SmartScreen 提示：** 这个开源发行版没有代码签名，首次运行时 Windows SmartScreen 可能会弹出警告（**更多信息 → 仍要运行**）。下载的文件可通过 `SHA256SUMS.txt` 和 GitHub 构建来源证明（build provenance attestation）进行校验。
 
 **方式 B — 从源码构建**（只需 Rust 1.89+ 稳定版工具链；无需安装任何 C / C++ 库）：
 
 ```powershell
-git clone <repository-url> WinDrop
+git clone https://github.com/khy1414khy/WinDrop.git WinDrop
 cd WinDrop
 cargo build --release -p windrop --bins
 
-.\target\release\windrop-ui.exe             # 或者双击 start_windrop.bat
+.\target\release\windrop-ui.exe
 ```
 
 ### 2. 设置网卡（仅需一次，一键完成）
@@ -350,9 +361,9 @@ AirDrop 请求来自附近不受信任的设备，因此 WinDrop 把所有输入
 **站在这些项目的肩膀上**
 
 - [seemoo-lab/owl](https://github.com/seemoo-lab/owl) 和 [seemoo-lab/opendrop](https://github.com/seemoo-lab/opendrop) — 让这一切成为可能的开放 AWDL 与 AirDrop 研究，以及社区对 iOS 17–26 `TransferID` / `dvzip` 变化的分析成果。
-- Linux 主线内核的 [`rtw88`](https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/drivers/net/wireless/realtek/rtw88) 和 [`rtl8192cu`](https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/drivers/net/wireless/realtek/rtlwifi/rtl8192cu) — 寄存器序列、固件加载逻辑和 USB ID 表。固件文件取自 [`linux-firmware`](https://git.kernel.org/pub/scm/linux/kernel/git/firmware/linux-firmware.git)，依据 [`LICENCE.rtlwifi_firmware.txt`](../../assets/firmware/LICENCE.rtlwifi_firmware.txt) 未经修改原样再分发。
+- Linux 主线内核的 [`rtw88`](https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/drivers/net/wireless/realtek/rtw88) 和 [`rtl8192cu`](https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/drivers/net/wireless/realtek/rtlwifi/rtl8192cu) — 寄存器序列、固件加载逻辑和 USB ID 表。固件文件取自 [`linux-firmware`](https://git.kernel.org/pub/scm/linux/kernel/git/firmware/linux-firmware.git)，依据 [`LICENCE.rtlwifi_firmware.txt`](../../assets/firmware/LICENCE.rtlwifi_firmware.txt)、[`LICENCE.mediatek`](../../assets/firmware/LICENCE.mediatek) 和 [`LICENCE.ralink_a_mediatek_company_firmware`](../../assets/firmware/LICENCE.ralink_a_mediatek_company_firmware) 未经修改原样再分发。
 - [`nusb`](https://github.com/kevinmehall/nusb)、[`smoltcp`](https://github.com/smoltcp-rs/smoltcp) 和 [`rustls`](https://github.com/rustls/rustls) — 纯 Rust 的 USB、TCP/IP 与 TLS 基础。
 
 **参与贡献。** 新的网卡 ID、芯片驱动、协议修复和翻译都非常欢迎。请从 [CONTRIBUTING.md](../../.github/CONTRIBUTING.md) 开始，通过 [SECURITY.md](../../.github/SECURITY.md) 报告漏洞，并在 [CHANGELOG.md](../CHANGELOG.md) 查看变更内容。
 
-**许可证。** [GPL-2.0-or-later](../../LICENSE) — WinDrop 包含源自 Linux 内核的驱动逻辑。
+**许可证。** [GPL-2.0-only](../../LICENSE) — WinDrop 包含源自 Linux 内核的驱动逻辑。

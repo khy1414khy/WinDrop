@@ -25,7 +25,7 @@ fn embed_windows_resources() {
     }
     res.set("ProductName", "WinDrop")
         .set("FileDescription", "WinDrop \u{2014} AirDrop-compatible file transfer for Windows")
-        .set("LegalCopyright", "GPL-2.0-or-later");
+        .set("LegalCopyright", "GPL-2.0-only");
     if let Err(e) = res.compile() {
         // A missing resource compiler must not silently produce an icon-less release binary.
         panic!("failed to embed Windows resources: {e}");

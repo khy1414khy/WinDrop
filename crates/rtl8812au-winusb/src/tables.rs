@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-or-later
+// SPDX-License-Identifier: GPL-2.0-only
 // Adapted from Linux rtw88. Copyright(c) 2018-2024 Realtek Corporation.
 //! Linux v6.19 rtw88 PHY conditions and USB power sequences.
 use crate::{Chip, DriverError, Result, efuse::Board, io::RegIo};

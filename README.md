@@ -17,9 +17,9 @@ Native AirDrop for Windows. Receive from your iPhone over 5&nbsp;GHz AWDL with a
 
 **[⬇ Download Setup (.exe)](../../releases)** · [Portable (.zip)](../../releases) · [Website](docs/index.html) · [Quick Start](#quick-start-3-steps)
 
-<img src="docs/assets/showcase-en.png" alt="WinDrop Dynamic Island UI (English)" width="100%" />
+<img src="docs/assets/showcase-en.png" alt="WinDrop Dynamic Island-style UI (English)" width="100%" />
 
-<sub>WinDrop Dynamic Island UI — receive, send, and 1-click dongle setup</sub>
+<sub>WinDrop Dynamic Island-style UI — receive, send, and 1-click dongle setup</sub>
 
 ### Real Workflow Captures
 
@@ -59,14 +59,14 @@ Native AirDrop for Windows. Receive from your iPhone over 5&nbsp;GHz AWDL with a
 
 Other tools move files between an iPhone and a PC. WinDrop is the one that uses AirDrop itself, on Windows itself.
 
-| | **WinDrop** | LocalSend | KDE Connect | Intel Unison | `owl` + `opendrop` |
+| | **WinDrop** | LocalSend | KDE Connect | PairDrop | `owl` + `opendrop` |
 | :--- | :---: | :---: | :---: | :---: | :---: |
-| **Native iOS Share Sheet** (zero iPhone app) | ✅ | ❌ app on phone | ❌ app on phone | ❌ app on phone | ✅ |
-| **Direct 5 GHz AWDL** (no shared Wi-Fi router) | ✅ | ❌ same LAN | ❌ same LAN | ❌ not AWDL | ✅ |
-| **Native Windows userspace** (no VM / WSL) | ✅ | ✅ | ✅ | ✅ | ❌ Linux / macOS |
-| **1-click built-in driver setup & revert** | ✅ | n/a — no radio driver | n/a | n/a | ❌ manual monitor-mode setup |
-| **Bidirectional files + URLs / text** | ✅ files both ways · URLs / text iPhone → PC | ✅ | ✅ | ✅ files | ✅ files · URLs send-only |
-| **100% pure Rust** | ✅ | ❌ Dart / Flutter | ❌ C++ / Qt | ❌ closed source | ❌ C + Python |
+| **Native iOS Share Sheet** (zero iPhone app) | ✅ | ❌ app on phone | ❌ app on phone | ❌ open a browser on iPhone | ✅ |
+| **Direct 5 GHz AWDL** (no shared Wi-Fi router) | ✅ | ❌ same LAN | ❌ same LAN | ❌ same Wi-Fi / router | ✅ |
+| **Native Windows userspace** (no VM / WSL) | ✅ | ✅ | ✅ | ✅ runs in a browser | ❌ Linux / macOS |
+| **1-click built-in driver setup & revert** | ✅ | n/a — no radio driver | n/a | n/a — no dongle needed | ❌ manual monitor-mode setup |
+| **Bidirectional files + URLs / text** | ✅ files both ways · URLs / text iPhone → PC | ✅ | ✅ | ✅ | ✅ files · URLs send-only |
+| **Single native binary (no runtime)** | ✅ | Native app | Native app | Web app | Python + C build |
 
 The trade-off is hardware: the other Windows options need no dongle, WinDrop does. If installing an app on the iPhone and sharing a LAN is fine for you, LocalSend is excellent and simpler. WinDrop is for when you want the Share Sheet → AirDrop path to just work.
 
@@ -130,16 +130,28 @@ Windows never sees a network adapter. The dongle is a raw radio owned by one pro
 
 ## Supported USB Wi-Fi Dongles
 
-WinDrop supports six dual-band families (RTL8812AU, RTL8812BU/8822BU, RTL8821CU, RTL8832BU/8852BU, MT7612U and MT7921AU) and the 2.4 GHz RTL8188CU family.
+WinDrop supports five live-verified dual-band families (MT7921AU, RTL8832BU/8852BU, RTL8812AU, MT7612U/MT7662U and RTL8811CU/RTL8821CU), the code-ported dual-band RTL8812BU/8822BU family, and the 2.4 GHz-only RTL8188CU family.
 
 **Use a 5 GHz USB Wi-Fi adapter for real-world transfer speeds (3–4+ MB/s).** 2.4 GHz-only dongles are much slower and are intended only for basic compatibility/testing.
 
-The table below gives retail examples for two families.
+| Chipset | `--phy` | Band | Status | Notes |
+| :--- | :--- | :--- | :--- | :--- |
+| **MediaTek MT7921AU** | `mt7921au` | 5 GHz + 2.4 GHz | ✅ Live-verified 5 GHz | Optional High-Speed Block Ack (Beta) |
+| **Realtek RTL8832BU / RTL8852BU** | `rtl8832bu` | 5 GHz + 2.4 GHz | ✅ Live-verified 5 GHz | Optional High-Speed Block Ack (Beta) |
+| **Realtek RTL8812AU** | `rtl8812au` | 5 GHz + 2.4 GHz | ✅ Live-verified 5 GHz | Also drives RTL8821AU / RTL8811AU (see note below) |
+| **MediaTek MT7612U / MT7662U** | `mt7612u` | 5 GHz + 2.4 GHz | ✅ Live-verified 5 GHz | Firmware can be loaded from disk at runtime |
+| **Realtek RTL8811CU / RTL8821CU** | `rtl8821cu` | 5 GHz + 2.4 GHz | ✅ Live-verified 5 GHz | 1×1 dual-band |
+| **Realtek RTL8812BU / RTL8822BU** | `rtl8812bu` | 5 GHz + 2.4 GHz | 🧪 Code-ported 5 GHz | **35** IDs from `rtw8822bu.c`; `0BDA:B812` (NEXI NX-AC1300) RX-checked on Ch 36 / 44 / 6 |
+| **Realtek RTL8188CU / CUS / RU** | `rtl8188cu` | 2.4 GHz only (Ch 6) | ⚠️ 2.4 GHz testing only | **27** IDs from `rtl8192cu`; `0BDA:8176` verified |
 
-| Chipset | Band | IDs | ✅ Hardware-Verified | 🔎 Auto-Recognized via Linux ID Tables |
-| :--- | :--- | :---: | :--- | :--- |
-| **Realtek RTL8812BU / RTL8822BU** | 5 GHz (preferred) + 2.4 GHz | **35** · from `rtw8822bu.c` | `0BDA:B812` — NEXI NX-AC1300. Live RX confirmed on 5 GHz Ch 36 / 44 and 2.4 GHz Ch 6. | 34 more: TP-Link Archer T3U / T4U v3, ASUS USB-AC55 B1 / AC58, D-Link DWA-181 / 182, Netgear A6150, Edimax EW-7822ULC … |
-| **Realtek RTL8188CU / CUS / RU** | 2.4 GHz (Ch 6) | **27** · from `rtl8192cu` | `0BDA:8176` — generic RTL8188CUS 802.11n dongle. | 26 more: Edimax EW-7811Un, Netgear WNA1000M, D-Link DWA-121, Belkin F7D1102 … |
+> **`--phy rtl8821au`** uses the `rtl8812au-winusb` driver family. RTL8821AU is the 1×1 sibling of RTL8812AU.
+
+Retail examples for the two families with expandable ID lists are below.
+
+| Chipset | IDs | ✅ Hardware-Verified | 🔎 Auto-Recognized via Linux ID Tables |
+| :--- | :---: | :--- | :--- |
+| **Realtek RTL8812BU / RTL8822BU** | **35** · from `rtw8822bu.c` | `0BDA:B812` — NEXI NX-AC1300. | 34 more: TP-Link Archer T3U / T4U v3, ASUS USB-AC55 B1 / AC58, D-Link DWA-181 / 182, Netgear A6150, Edimax EW-7822ULC … |
+| **Realtek RTL8188CU / CUS / RU** | **27** · from `rtl8192cu` | `0BDA:8176` — generic RTL8188CUS 802.11n dongle. | 26 more: Edimax EW-7811Un, Netgear WNA1000M, D-Link DWA-121, Belkin F7D1102 … |
 
 > **Check the ID, not the box.** Vendors reuse a model name across hardware revisions with different chips. Look up your dongle's VID:PID in *Device Manager → Properties → Details → Hardware Ids*. If an auto-recognized dongle works (or doesn't), please [tell us](../../issues/new/choose).
 
@@ -197,14 +209,13 @@ Source of truth: [`crates/rtl8188cu-winusb/src/usb.rs`](crates/rtl8188cu-winusb/
 
 ### 1. Get WinDrop
 
-**Option A — pre-built ([Releases](../../releases)).** Tagged versions publish an **Installer** (`WinDrop-<tag>-windows-x64-setup.exe`, recommended) and a **Portable** zip (`WinDrop-<tag>-windows-x64-portable.zip`), plus `SHA256SUMS.txt`. The installer defaults to a per-user install with no admin prompt; for the portable build, unzip and run `windrop-ui.exe`. If no release is listed yet, use Option B.
-
+**Option A — pre-built ([Releases](../../releases)).** Tagged versions publish an **Installer** (`WinDrop-<tag>-windows-x64-setup.exe`, recommended) and a **Portable** zip (`WinDrop-<tag>-windows-x64-portable.zip`), plus `SHA256SUMS.txt`. The installer defaults to a per-user install with no admin prompt; for the portable build, unzip and run `windrop-ui.exe`.
 > **SmartScreen:** this open-source release is not code-signed, so Windows SmartScreen may warn on first run (**More info → Run anyway**). Verify downloads with `SHA256SUMS.txt` and the GitHub build provenance attestation.
 
 **Option B — build from source** (Rust 1.89+ stable toolchain; no C / C++ libraries to install):
 
 ```powershell
-git clone <repository-url> WinDrop
+git clone https://github.com/khy1414khy/WinDrop.git WinDrop
 cd WinDrop
 cargo build --release -p windrop --bins
 
@@ -349,9 +360,9 @@ Prefer motion? Short silent films are in the [trailer gallery](docs/trailers_ope
 **Standing on the shoulders of**
 
 - [seemoo-lab/owl](https://github.com/seemoo-lab/owl) and [seemoo-lab/opendrop](https://github.com/seemoo-lab/opendrop) — the open AWDL and AirDrop research that made this possible, plus community findings on the iOS 17–26 `TransferID` / `dvzip` changes.
-- Linux mainline [`rtw88`](https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/drivers/net/wireless/realtek/rtw88) and [`rtl8192cu`](https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/drivers/net/wireless/realtek/rtlwifi/rtl8192cu) — register sequences, firmware loading logic and USB ID tables. Firmware blobs are redistributed unmodified from [`linux-firmware`](https://git.kernel.org/pub/scm/linux/kernel/git/firmware/linux-firmware.git) under [`LICENCE.rtlwifi_firmware.txt`](assets/firmware/LICENCE.rtlwifi_firmware.txt).
+- Linux mainline [`rtw88`](https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/drivers/net/wireless/realtek/rtw88) and [`rtl8192cu`](https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/drivers/net/wireless/realtek/rtlwifi/rtl8192cu) — register sequences, firmware loading logic and USB ID tables. Firmware blobs are redistributed unmodified from [`linux-firmware`](https://git.kernel.org/pub/scm/linux/kernel/git/firmware/linux-firmware.git) under [`LICENCE.rtlwifi_firmware.txt`](assets/firmware/LICENCE.rtlwifi_firmware.txt), [`LICENCE.mediatek`](assets/firmware/LICENCE.mediatek) and [`LICENCE.ralink_a_mediatek_company_firmware`](assets/firmware/LICENCE.ralink_a_mediatek_company_firmware).
 - [`nusb`](https://github.com/kevinmehall/nusb), [`smoltcp`](https://github.com/smoltcp-rs/smoltcp) and [`rustls`](https://github.com/rustls/rustls) — the pure-Rust USB, TCP/IP and TLS foundations.
 
 **Contributing.** New dongle IDs, chipset drivers, protocol fixes and translations are all welcome. Start with [CONTRIBUTING.md](.github/CONTRIBUTING.md), report vulnerabilities via [SECURITY.md](.github/SECURITY.md), and see [CHANGELOG.md](docs/CHANGELOG.md) for what changed.
 
-**License.** [GPL-2.0-or-later](LICENSE) — WinDrop includes driver logic derived from the Linux kernel (`rtw88` / `rtw89`: GPL-2.0 OR BSD-3-Clause, `mt76`: ISC, `rtlwifi`: GPL-2.0). Vendor firmware in [`assets/firmware/`](assets/firmware) is redistributed unmodified under its own `LICENCE.*` files and is not covered by the GPL. WinDrop does not bundle any third-party driver installer; it binds Windows' inbox `winusb.inf`. The full audit of Rust crate licenses, firmware, and Apple trademark notices is in [THIRD_PARTY_LICENSES.md](THIRD_PARTY_LICENSES.md).
+**License.** [GPL-2.0-only](LICENSE) — WinDrop includes driver logic derived from the Linux kernel (`rtw88` / `rtw89`: GPL-2.0 OR BSD-3-Clause, `mt76`: ISC, `rtlwifi`: GPL-2.0). Vendor firmware in [`assets/firmware/`](assets/firmware) is redistributed unmodified under its own `LICENCE.*` files and is not covered by the GPL. WinDrop does not bundle any third-party driver installer; it binds Windows' inbox `winusb.inf`. The full audit of Rust crate licenses, firmware, and Apple trademark notices is in [THIRD_PARTY_LICENSES.md](THIRD_PARTY_LICENSES.md).

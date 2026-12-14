@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-or-later
+// SPDX-License-Identifier: GPL-2.0-only
 // Adapted from Linux rtw88. Copyright(c) 2018-2024 Realtek Corporation.
 use crate::{
     Chip, DriverError, Result, firmware,

@@ -17,9 +17,9 @@ Windows용 네이티브 AirDrop. 지원되는 USB Wi-Fi 동글로 5&nbsp;GHz AWD
 
 **[⬇ 설치 프로그램 (.exe) 받기](../../../../releases)** · [포터블 (.zip)](../../../../releases) · [웹사이트](../index.html) · [빠른 시작](#빠른-시작-3단계)
 
-<img src="../assets/showcase-ko.png" alt="WinDrop Dynamic Island UI (한국어)" width="100%" />
+<img src="../assets/showcase-ko.png" alt="WinDrop Dynamic Island-style UI (한국어)" width="100%" />
 
-<sub>WinDrop 다이나믹 아일랜드 UI — 수신, 송신, 원클릭 동글 설정</sub>
+<sub>WinDrop 다이나믹 아일랜드 스타일 UI — 수신, 송신, 원클릭 동글 설정</sub>
 
 ### 실제 작동 장면
 
@@ -49,7 +49,7 @@ Windows용 네이티브 AirDrop. 지원되는 USB Wi-Fi 동글로 5&nbsp;GHz AWD
 </div>
 
 > **하드웨어가 필요합니다. 먼저 읽어 주세요.**
-> WinDrop을 쓰는 동안에는 전용 [Realtek USB Wi-Fi 동글](#지원-usb-wi-fi-동글-시판-id-62개)이 PC에 꽂혀 있어야 합니다. WinDrop용으로 전환한 동글은 AirDrop만 담당하고 인터넷 어댑터로는 쓸 수 없습니다. **일반 Wi-Fi 복귀**를 한 번 누르면 호환 Windows Wi-Fi 드라이버로 전환합니다. PC가 쓰던 유선 랜이나 내장 Wi-Fi 연결은 전혀 건드리지 않습니다.
+> WinDrop을 쓰는 동안에는 전용 [Realtek USB Wi-Fi 동글](#지원-usb-wi-fi-동글)이 PC에 꽂혀 있어야 합니다. WinDrop용으로 전환한 동글은 AirDrop만 담당하고 인터넷 어댑터로는 쓸 수 없습니다. **일반 Wi-Fi 복귀**를 한 번 누르면 호환 Windows Wi-Fi 드라이버로 전환합니다. PC가 쓰던 유선 랜이나 내장 Wi-Fi 연결은 전혀 건드리지 않습니다.
 
 <sub>AirDrop, iPhone, iPad, Mac, iOS, Dynamic Island는 Apple Inc.의 상표입니다. WinDrop은 Apple과 무관한 독립 오픈소스 프로젝트이며, Apple의 승인이나 보증을 받지 않았습니다.</sub>
 
@@ -59,14 +59,14 @@ Windows용 네이티브 AirDrop. 지원되는 USB Wi-Fi 동글로 5&nbsp;GHz AWD
 
 iPhone과 PC 사이에 파일을 옮기는 도구는 많습니다. WinDrop은 그중에서 AirDrop 자체를, Windows에서 그대로 쓰는 도구입니다.
 
-| | **WinDrop** | LocalSend | KDE Connect | Intel Unison | `owl` + `opendrop` |
+| | **WinDrop** | LocalSend | KDE Connect | PairDrop | `owl` + `opendrop` |
 | :--- | :---: | :---: | :---: | :---: | :---: |
-| **iOS 기본 공유 시트 사용** (iPhone 앱 설치 불필요) | ✅ | ❌ 앱 설치 필요 | ❌ 앱 설치 필요 | ❌ 앱 설치 필요 | ✅ |
-| **5 GHz AWDL 직접 연결** (같은 공유기 불필요) | ✅ | ❌ 같은 LAN 필요 | ❌ 같은 LAN 필요 | ❌ AWDL 아님 | ✅ |
-| **Windows 네이티브 유저모드** (VM·WSL 불필요) | ✅ | ✅ | ✅ | ✅ | ❌ Linux·macOS 전용 |
-| **원클릭 내장 드라이버 설정·복귀** | ✅ | 해당 없음 (무선 드라이버 미사용) | 해당 없음 | 해당 없음 | ❌ 모니터 모드 수동 설정 |
-| **양방향 파일 + URL·텍스트** | ✅ 파일은 양방향 · URL·텍스트는 iPhone → PC | ✅ | ✅ | ✅ 파일 | ✅ 파일 · URL은 송신만 |
-| **100% 순수 Rust** | ✅ | ❌ Dart / Flutter | ❌ C++ / Qt | ❌ 비공개 소스 | ❌ C + Python |
+| **iOS 기본 공유 시트 사용** (iPhone 앱 설치 불필요) | ✅ | ❌ 앱 설치 필요 | ❌ 앱 설치 필요 | ❌ iPhone에서 브라우저를 열어야 함 | ✅ |
+| **5 GHz AWDL 직접 연결** (같은 공유기 불필요) | ✅ | ❌ 같은 LAN 필요 | ❌ 같은 LAN 필요 | ❌ 같은 Wi-Fi·공유기 필요 | ✅ |
+| **Windows 네이티브 유저모드** (VM·WSL 불필요) | ✅ | ✅ | ✅ | ✅ 브라우저에서 실행 | ❌ Linux·macOS 전용 |
+| **원클릭 내장 드라이버 설정·복귀** | ✅ | 해당 없음 (무선 드라이버 미사용) | 해당 없음 | 해당 없음 — 동글 불필요 | ❌ 모니터 모드 수동 설정 |
+| **양방향 파일 + URL·텍스트** | ✅ 파일은 양방향 · URL·텍스트는 iPhone → PC | ✅ | ✅ | ✅ | ✅ 파일 · URL은 송신만 |
+| **단일 네이티브 실행 파일 (추가 런타임 불필요)** | ✅ | 네이티브 앱 | 네이티브 앱 | 웹 앱 | Python + C 빌드 |
 
 대신 하드웨어가 필요합니다. 다른 Windows용 도구는 동글 없이 동작하지만 WinDrop은 동글이 있어야 합니다. iPhone에 앱을 설치하고 같은 공유기에 연결해 써도 괜찮다면 LocalSend가 더 간단하고 훌륭한 선택입니다. WinDrop은 공유 시트 → AirDrop이라는 익숙한 경로를 그대로 쓰고 싶을 때를 위한 도구입니다.
 
@@ -128,18 +128,30 @@ Windows 입장에서는 네트워크 어댑터가 새로 생기지 않습니다.
 
 ---
 
-## 지원 USB Wi-Fi 동글 (시판 ID 62개)
+## 지원 USB Wi-Fi 동글
 
-WinDrop은 Linux 메인라인 ID 테이블에서 가져온 **USB VID:PID 62개**를 인식합니다. 기본값인 `--phy auto`에서는 5 GHz RTL8812BU/8822BU를 먼저 쓰고, 없으면 2.4 GHz RTL8188CU로 넘어갑니다.
+WinDrop은 실기 검증을 마친 듀얼밴드 5개 계열(MT7921AU, RTL8832BU/8852BU, RTL8812AU, MT7612U/MT7662U, RTL8811CU/RTL8821CU)과 코드 이식된 듀얼밴드 RTL8812BU/8822BU 계열, 2.4 GHz 전용 RTL8188CU 계열을 지원합니다.
 
 **제대로 된 실사용 속도(3~4+ MB/s)를 내려면 5 GHz 지원 USB Wi-Fi 랜카드가 필요합니다.** 2.4 GHz 전용 동글은 속도가 크게 떨어져 기본 연결 확인용으로만 권장합니다.
 
-이 중 실제 하드웨어로 확인한 것은 2개입니다. 나머지 60개는 같은 칩셋을 쓰는 제품이라 ID만으로 인식합니다.
+| 칩셋 | `--phy` | 대역 | 상태 | 비고 |
+| :--- | :--- | :--- | :--- | :--- |
+| **MediaTek MT7921AU** | `mt7921au` | 5 GHz + 2.4 GHz | ✅ 5 GHz 실기 검증 | 고속 Block Ack(베타) 선택 가능 |
+| **Realtek RTL8832BU / RTL8852BU** | `rtl8832bu` | 5 GHz + 2.4 GHz | ✅ 5 GHz 실기 검증 | 고속 Block Ack(베타) 선택 가능 |
+| **Realtek RTL8812AU** | `rtl8812au` | 5 GHz + 2.4 GHz | ✅ 5 GHz 실기 검증 | RTL8821AU / RTL8811AU도 구동 (아래 참고) |
+| **MediaTek MT7612U / MT7662U** | `mt7612u` | 5 GHz + 2.4 GHz | ✅ 5 GHz 실기 검증 | 펌웨어를 실행 시 디스크에서 불러올 수 있음 |
+| **Realtek RTL8811CU / RTL8821CU** | `rtl8821cu` | 5 GHz + 2.4 GHz | ✅ 5 GHz 실기 검증 | 1×1 듀얼밴드 |
+| **Realtek RTL8812BU / RTL8822BU** | `rtl8812bu` | 5 GHz + 2.4 GHz | 🧪 5 GHz 코드 이식 | `rtw8822bu.c` 기준 **35**개 ID. `0BDA:B812`(NEXI NX-AC1300)로 Ch 36 / 44 / 6 수신 확인 |
+| **Realtek RTL8188CU / CUS / RU** | `rtl8188cu` | 2.4 GHz 전용 (Ch 6) | ⚠️ 2.4 GHz 테스트용 | `rtl8192cu` 기준 **27**개 ID. `0BDA:8176` 검증 |
 
-| 칩셋 | 대역 | ID 수 | ✅ 실기 검증 | 🔎 Linux ID 테이블로 자동 인식 |
-| :--- | :--- | :---: | :--- | :--- |
-| **Realtek RTL8812BU / RTL8822BU** | 5 GHz (우선) + 2.4 GHz | **35** · `rtw8822bu.c` 기준 | `0BDA:B812` — NEXI NX-AC1300. 5 GHz Ch 36 / 44와 2.4 GHz Ch 6에서 실제 수신을 확인했습니다. | 그 외 34개: TP-Link Archer T3U / T4U v3, ASUS USB-AC55 B1 / AC58, D-Link DWA-181 / 182, Netgear A6150, Edimax EW-7822ULC 등 |
-| **Realtek RTL8188CU / CUS / RU** | 2.4 GHz (Ch 6) | **27** · `rtl8192cu` 기준 | `0BDA:8176` — 범용 RTL8188CUS 802.11n 동글. | 그 외 26개: Edimax EW-7811Un, Netgear WNA1000M, D-Link DWA-121, Belkin F7D1102 등 |
+> **`--phy rtl8821au`** 는 `rtl8812au-winusb` 드라이버 계열을 사용합니다. RTL8821AU는 RTL8812AU의 1×1 자매 칩입니다.
+
+펼쳐 볼 수 있는 ID 목록이 있는 두 계열의 시판 예시입니다.
+
+| 칩셋 | ID 수 | ✅ 실기 검증 | 🔎 Linux ID 테이블로 자동 인식 |
+| :--- | :---: | :--- | :--- |
+| **Realtek RTL8812BU / RTL8822BU** | **35** · `rtw8822bu.c` 기준 | `0BDA:B812` — NEXI NX-AC1300. | 그 외 34개: TP-Link Archer T3U / T4U v3, ASUS USB-AC55 B1 / AC58, D-Link DWA-181 / 182, Netgear A6150, Edimax EW-7822ULC 등 |
+| **Realtek RTL8188CU / CUS / RU** | **27** · `rtl8192cu` 기준 | `0BDA:8176` — 범용 RTL8188CUS 802.11n 동글. | 그 외 26개: Edimax EW-7811Un, Netgear WNA1000M, D-Link DWA-121, Belkin F7D1102 등 |
 
 > **상자의 모델명이 아니라 ID를 확인하세요.** 같은 모델명이라도 하드웨어 리비전에 따라 칩셋이 다른 경우가 많습니다. *장치 관리자 → 속성 → 자세히 → 하드웨어 ID*에서 VID:PID를 확인해 주세요. 자동 인식 동글이 잘 되는지(또는 안 되는지) [알려 주시면](../../../../issues/new/choose) 큰 도움이 됩니다.
 
@@ -197,18 +209,17 @@ WinDrop은 Linux 메인라인 ID 테이블에서 가져온 **USB VID:PID 62개**
 
 ### 1. WinDrop 받기
 
-**방법 A — 빌드된 릴리스 ([Releases](../../../../releases)).** 버전 태그가 올라가면 **설치 프로그램**(`WinDrop-<태그>-windows-x64-setup.exe`, 권장)과 **포터블** zip(`WinDrop-<태그>-windows-x64-portable.zip`), 그리고 `SHA256SUMS.txt`가 게시됩니다. 설치 프로그램은 기본적으로 현재 사용자 기준으로 설치되어 관리자 권한이 필요 없으며, 포터블 zip은 압축을 풀고 `windrop-ui.exe`를 실행하면 됩니다. 릴리스가 아직 없다면 방법 B를 이용해 주세요.
-
+**방법 A — 빌드된 릴리스 ([Releases](../../../../releases)).** 버전 태그가 올라가면 **설치 프로그램**(`WinDrop-<태그>-windows-x64-setup.exe`, 권장)과 **포터블** zip(`WinDrop-<태그>-windows-x64-portable.zip`), 그리고 `SHA256SUMS.txt`가 게시됩니다. 설치 프로그램은 기본적으로 현재 사용자 기준으로 설치되어 관리자 권한이 필요 없으며, 포터블 zip은 압축을 풀고 `windrop-ui.exe`를 실행하면 됩니다.
 > **SmartScreen 안내:** 이 오픈소스 릴리스는 코드 서명이 되어 있지 않아 처음 실행할 때 Windows SmartScreen 경고가 표시될 수 있습니다(**추가 정보 → 실행**). 내려받은 파일은 `SHA256SUMS.txt`와 GitHub 빌드 출처 증명(build provenance attestation)으로 검증할 수 있습니다.
 
 **방법 B — 소스에서 빌드** (Rust 1.89+ 안정 버전 툴체인만 있으면 됩니다. 따로 설치할 C / C++ 라이브러리는 없습니다):
 
 ```powershell
-git clone <repository-url> WinDrop
+git clone https://github.com/khy1414khy/WinDrop.git WinDrop
 cd WinDrop
 cargo build --release -p windrop --bins
 
-.\target\release\windrop-ui.exe             # 또는 start_windrop.bat 더블클릭
+.\target\release\windrop-ui.exe
 ```
 
 ### 2. 동글 설정하기 (처음 한 번, 클릭 한 번)
@@ -350,9 +361,9 @@ AirDrop 요청은 주변의 신뢰할 수 없는 기기에서 들어옵니다. �
 **이 프로젝트가 기대고 있는 작업들**
 
 - [seemoo-lab/owl](https://github.com/seemoo-lab/owl), [seemoo-lab/opendrop](https://github.com/seemoo-lab/opendrop) — WinDrop을 가능하게 한 공개 AWDL·AirDrop 연구입니다. iOS 17–26의 `TransferID` / `dvzip` 변경에 대한 커뮤니티 분석도 참고했습니다.
-- Linux 메인라인 [`rtw88`](https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/drivers/net/wireless/realtek/rtw88), [`rtl8192cu`](https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/drivers/net/wireless/realtek/rtlwifi/rtl8192cu) — 레지스터 초기화 시퀀스, 펌웨어 로딩 로직, USB ID 테이블의 출처입니다. 펌웨어 파일은 [`linux-firmware`](https://git.kernel.org/pub/scm/linux/kernel/git/firmware/linux-firmware.git)의 것을 [`LICENCE.rtlwifi_firmware.txt`](../../assets/firmware/LICENCE.rtlwifi_firmware.txt) 조건에 따라 수정 없이 재배포합니다.
+- Linux 메인라인 [`rtw88`](https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/drivers/net/wireless/realtek/rtw88), [`rtl8192cu`](https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/drivers/net/wireless/realtek/rtlwifi/rtl8192cu) — 레지스터 초기화 시퀀스, 펌웨어 로딩 로직, USB ID 테이블의 출처입니다. 펌웨어 파일은 [`linux-firmware`](https://git.kernel.org/pub/scm/linux/kernel/git/firmware/linux-firmware.git)의 것을 [`LICENCE.rtlwifi_firmware.txt`](../../assets/firmware/LICENCE.rtlwifi_firmware.txt), [`LICENCE.mediatek`](../../assets/firmware/LICENCE.mediatek), [`LICENCE.ralink_a_mediatek_company_firmware`](../../assets/firmware/LICENCE.ralink_a_mediatek_company_firmware) 조건에 따라 수정 없이 재배포합니다.
 - [`nusb`](https://github.com/kevinmehall/nusb), [`smoltcp`](https://github.com/smoltcp-rs/smoltcp), [`rustls`](https://github.com/rustls/rustls) — 순수 Rust USB, TCP/IP, TLS의 토대입니다.
 
 **기여.** 새 동글 ID, 칩셋 드라이버, 프로토콜 수정, 번역 모두 환영합니다. [CONTRIBUTING.md](../../.github/CONTRIBUTING.md)부터 읽어 주세요. 취약점은 [SECURITY.md](../../.github/SECURITY.md)의 절차로 제보해 주시고, 변경 내역은 [CHANGELOG.md](../CHANGELOG.md)에서 볼 수 있습니다.
 
-**라이선스.** [GPL-2.0-or-later](../../LICENSE) — Linux 커널에서 파생된 드라이버 로직을 포함하고 있습니다.
+**라이선스.** [GPL-2.0-only](../../LICENSE) — Linux 커널에서 파생된 드라이버 로직을 포함하고 있습니다.

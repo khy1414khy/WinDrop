@@ -3,7 +3,7 @@ name = "rtl8812au-winusb"
 version = "0.1.0"
 edition = "2024"
 rust-version = "1.89"
-license = "GPL-2.0-or-later"
+license = "GPL-2.0-only"
 description = "WinUSB RadioPhy for Realtek RTL8812AU, RTL8811AU and RTL8821AU"
 
 [dependencies]

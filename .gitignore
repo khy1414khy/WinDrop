@@ -43,3 +43,6 @@ docs/trailers/
 docs/trailers/.studio-*
 docs/trailers/.sender-*
 docs/trailers/.slice-*
+
+# Local machine Visual Studio / linker overrides
+.cargo/config.toml

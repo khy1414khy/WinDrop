@@ -8,22 +8,22 @@ This document records the licensing status of everything WinDrop ships or derive
 
 ---
 
-## 1. Project license — `GPL-2.0-or-later`
+## 1. Project license — `GPL-2.0-only`
 
 | Item | Finding |
 | :--- | :--- |
 | `LICENSE` | Full, unmodified text of the GNU General Public License, version 2 (June 1991). |
-| `Cargo.toml` `[workspace.package]` | `license = "GPL-2.0-or-later"`. |
-| Crate manifests | 8 crates inherit `license.workspace = true`; `mt7612u-winusb`, `mt7921au-winusb`, `rtl8812au-winusb` and `rtl8832bu-winusb` set `license = "GPL-2.0-or-later"` explicitly. All 12 workspace crates agree. |
-| SPDX headers in `crates/**/*.rs` | 5 files carry `GPL-2.0-or-later`; 13 files carrying ported Linux tables / calibration code carry the upstream `GPL-2.0 OR BSD-3-Clause`. The remaining files have no per-file header and fall under the workspace license. |
+| `Cargo.toml` `[workspace.package]` | `license = "GPL-2.0-only"`. |
+| Crate manifests | 8 crates inherit `license.workspace = true`; `mt7612u-winusb`, `mt7921au-winusb`, `rtl8812au-winusb` and `rtl8832bu-winusb` set `license = "GPL-2.0-only"` explicitly. All 12 workspace crates agree. |
+| SPDX headers in `crates/**/*.rs` | 5 files carry `GPL-2.0-only`; 13 files carrying ported Linux tables / calibration code carry the upstream `GPL-2.0 OR BSD-3-Clause`. The remaining files have no per-file header and fall under the workspace license. |
 
-**Effective license of a distributed binary.** WinDrop's own code is GPL-2.0-or-later. Some ported data (see §2, `rtlwifi`) is GPL-2.0-only upstream. A combined `windrop.exe` / `windrop-ui.exe` is therefore distributable under **GPL-2.0**. Recipients keep the "or later" option for WinDrop's original code. Do not add any dependency that is incompatible with GPL-2.0, for example a crate licensed only under Apache-2.0 or GPL-3.0 (see §5).
+**Effective license of a distributed binary.** WinDrop's own code is GPL-2.0-only. Some ported data (see §2, `rtlwifi`) is GPL-2.0-only upstream, so a combined `windrop.exe` / `windrop-ui.exe` is distributed under **GPL-2.0-only**, with no "or later" option. Do not add any dependency that is incompatible with GPL-2.0, for example a crate licensed only under Apache-2.0 or GPL-3.0 (see §5).
 
 ---
 
 ## 2. Linux-kernel-derived driver logic
 
-WinDrop's userspace WinUSB drivers port register sequences, PHY/RF tables, calibration routines and USB ID tables from the mainline Linux kernel. Each upstream license is compatible with GPL-2.0-or-later.
+WinDrop's userspace WinUSB drivers port register sequences, PHY/RF tables, calibration routines and USB ID tables from the mainline Linux kernel. Each upstream license is compatible with GPL-2.0-only.
 
 | WinDrop crate / asset | Upstream source | Upstream SPDX | Compatible? |
 | :--- | :--- | :--- | :--- |
@@ -135,8 +135,8 @@ All firmware images are **unmodified binaries from [`linux-firmware`](https://gi
 
 | Asset | Origin | License |
 | :--- | :--- | :--- |
-| `assets/windrop.ico`, `docs/assets/*` (hero SVG, UI showcase PNGs) | Created for WinDrop; showcase images are rendered by `windrop-ui --render-showcase` | GPL-2.0-or-later (project) |
-| `docs/trailers_open/*.mp4` | Produced for WinDrop | GPL-2.0-or-later (project) |
+| `assets/windrop.ico`, `docs/assets/*` (hero SVG, UI showcase PNGs) | Created for WinDrop; showcase images are rendered by `windrop-ui --render-showcase` | GPL-2.0-only (project) |
+| `docs/trailers_open/*.mp4` | Produced for WinDrop | GPL-2.0-only (project) |
 | `assets/init_table.json`, `assets/rtw8822b_tables.json` | Generated from Linux kernel tables (§2) | Upstream licenses in §2 |
 
 ---
