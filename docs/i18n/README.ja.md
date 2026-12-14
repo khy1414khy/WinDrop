@@ -235,11 +235,11 @@ cargo build --release -p windrop --bins
 
 | フラグ | 意味 |
 | :--- | :--- |
-| `--lang en\|ko\|ja\|zh` | Windows の設定に従わず、UI 言語を指定 |
-| `--phy auto\|rtl8812bu\|rtl8188cu\|sim` | 無線バックエンド（既定は `auto`） |
+| `--lang <LANG>` | Windows の設定に従わず、UI 言語を指定（`en`, `ko`, `ja`, `zh`） |
+| `--phy <BACKEND>` | 無線バックエンド（既定 `auto`）：`rtl8832bu`, `mt7921au`, `rtl8812au`, `mt7612u`, `rtl8821cu`, `rtl8812bu`, `rtl8821au`, `rtl8188cu`, `sim` |
 | `--no-ble` | BLE 監視を行わず、AWDL を起動したままにする |
-| `--name <NAME>` · `--save-dir <PATH>` | AirDrop の表示名 · 受信ファイルの保存先 |
-| `--render-showcase [DIR] [--lang all\|en\|ko\|ja\|zh]` | README のショーケース PNG を再レンダリング |
+| `--name <NAME>`<br>`--save-dir <PATH>` | AirDrop の表示名・受信ファイルの保存先 |
+| `--render-showcase [DIR]` | README のショーケース PNG を再レンダリング（`--lang all`, `en`, `ko`, `ja`, `zh`） |
 
 `windrop.exe` — デバッグ・テスト用のヘッドレス CLI：
 
@@ -253,11 +253,11 @@ cargo build --release -p windrop --bins
 
 | フラグ | 意味 |
 | :--- | :--- |
-| `--phy auto\|rtl8812bu\|rtl8188cu\|sim\|pcap:PATH` | 無線バックエンド。`sim` と `pcap:PATH` はハードウェア不要。 |
+| `--phy <BACKEND>` | 無線バックエンド（既定 `auto`）：チップセットドライバー、`sim`、`pcap:PATH`（`sim`・`pcap:PATH` はハードウェア不要） |
 | `--send <FILE>` | 最初に見つかった AirDrop 相手に `FILE` を送信（ワンショット） |
 | `--no-ble` | BLE 監視を行わず、AWDL を起動したままにする |
 | `--no-toast` | ⚠️ **受信リクエストをすべて自動で受け入れます。** ヘッドレステスト専用です。日常利用では絶対に使わないでください。 |
-| `--name` · `--save-dir` · `--fw` · `--init-table` | 表示名、保存先、ファームウェアと初期化テーブルの上書き |
+| `--name`, `--save-dir`,<br>`--fw`, `--init-table` | 表示名、保存先、ファームウェアと初期化テーブルの上書き |
 
 ---
 

@@ -208,7 +208,7 @@ git clone <repository-url> WinDrop
 cd WinDrop
 cargo build --release -p windrop --bins
 
-.\target\release\windrop-ui.exe             # or double-click start_windrop.bat
+.\target\release\windrop-ui.exe
 ```
 
 ### 2. Set up the dongle (once, 1 click)
@@ -235,11 +235,11 @@ The card shows `Connected · Ch 149` (or `Ch 44` / `Ch 6`) when the radio is up.
 
 | Flag | Meaning |
 | :--- | :--- |
-| `--lang en\|ko\|ja\|zh` | Force the UI language instead of following Windows |
-| `--phy auto\|rtl8812bu\|rtl8188cu\|rtl8821cu\|rtl8812au\|rtl8821au\|rtl8832bu\|mt7612u\|mt7921au\|sim` | Radio backend (default `auto`) |
+| `--lang <LANG>` | Force the UI language (`en`, `ko`, `ja`, `zh`) instead of following Windows |
+| `--phy <BACKEND>` | Radio backend (default `auto`): `rtl8832bu`, `mt7921au`, `rtl8812au`, `mt7612u`, `rtl8821cu`, `rtl8812bu`, `rtl8821au`, `rtl8188cu`, `sim` |
 | `--no-ble` | Skip BLE monitoring and keep AWDL awake |
-| `--name <NAME>` · `--save-dir <PATH>` | AirDrop display name · where received files go |
-| `--render-showcase [DIR] [--lang all\|en\|ko\|ja\|zh]` | Re-render the README showcase PNGs |
+| `--name <NAME>`<br>`--save-dir <PATH>` | AirDrop display name and save directory for received files |
+| `--render-showcase [DIR]` | Re-render showcase PNGs (supports `--lang all`, `en`, `ko`, `ja`, `zh`) |
 
 `windrop.exe` — headless CLI, for debugging and tests:
 
@@ -253,11 +253,11 @@ The card shows `Connected · Ch 149` (or `Ch 44` / `Ch 6`) when the radio is up.
 
 | Flag | Meaning |
 | :--- | :--- |
-| `--phy auto\|rtl8812bu\|rtl8188cu\|rtl8821cu\|rtl8812au\|rtl8821au\|rtl8832bu\|mt7612u\|mt7921au\|sim\|pcap:PATH` | Radio backend. `sim` and `pcap:PATH` need no hardware. |
+| `--phy <BACKEND>` | Radio backend (default `auto`): chipset driver, `sim`, or `pcap:PATH` (`sim` and `pcap:PATH` need no hardware) |
 | `--send <FILE>` | Discover the first AirDrop peer and send `FILE` (one-shot) |
 | `--no-ble` | Skip BLE monitoring and keep AWDL awake |
 | `--no-toast` | ⚠️ **Auto-accepts every incoming request.** Headless testing only — never for everyday use. |
-| `--name` · `--save-dir` · `--fw` · `--init-table` | Display name, save directory, firmware and init-table overrides |
+| `--name`, `--save-dir`,<br>`--fw`, `--init-table` | Display name, save directory, firmware, and init-table overrides |
 
 ---
 

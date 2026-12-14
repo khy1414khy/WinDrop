@@ -235,11 +235,11 @@ cargo build --release -p windrop --bins
 
 | 参数 | 含义 |
 | :--- | :--- |
-| `--lang en\|ko\|ja\|zh` | 强制指定界面语言，不跟随 Windows |
-| `--phy auto\|rtl8812bu\|rtl8188cu\|sim` | 无线后端（默认 `auto`） |
+| `--lang <LANG>` | 强制指定界面语言（`en`, `ko`, `ja`, `zh`），不跟随 Windows |
+| `--phy <BACKEND>` | 无线后端（默认 `auto`）：`rtl8832bu`, `mt7921au`, `rtl8812au`, `mt7612u`, `rtl8821cu`, `rtl8812bu`, `rtl8821au`, `rtl8188cu`, `sim` |
 | `--no-ble` | 跳过 BLE 监听，让 AWDL 保持唤醒 |
-| `--name <NAME>` · `--save-dir <PATH>` | AirDrop 显示名称 · 接收文件的保存位置 |
-| `--render-showcase [DIR] [--lang all\|en\|ko\|ja\|zh]` | 重新渲染 README 的展示图 PNG |
+| `--name <NAME>`<br>`--save-dir <PATH>` | AirDrop 显示名称与接收文件的保存位置 |
+| `--render-showcase [DIR]` | 重新渲染 README 展示图 PNG（支持 `--lang all`, `en`, `ko`, `ja`, `zh`） |
 
 `windrop.exe` — 无界面 CLI，用于调试和测试：
 
@@ -253,11 +253,11 @@ cargo build --release -p windrop --bins
 
 | 参数 | 含义 |
 | :--- | :--- |
-| `--phy auto\|rtl8812bu\|rtl8188cu\|sim\|pcap:PATH` | 无线后端。`sim` 和 `pcap:PATH` 不需要硬件。 |
+| `--phy <BACKEND>` | 无线后端（默认 `auto`）：芯片驱动、`sim` 或 `pcap:PATH`（`sim` 与 `pcap:PATH` 无需硬件） |
 | `--send <FILE>` | 发现第一个 AirDrop 设备并发送 `FILE`（一次性） |
 | `--no-ble` | 跳过 BLE 监听，让 AWDL 保持唤醒 |
 | `--no-toast` | ⚠️ **自动接受所有传入请求。** 仅供无界面测试使用，切勿用于日常。 |
-| `--name` · `--save-dir` · `--fw` · `--init-table` | 显示名称、保存目录、固件与初始化表覆盖 |
+| `--name`, `--save-dir`,<br>`--fw`, `--init-table` | 显示名称、保存目录、固件与初始化表覆盖 |
 
 ---
 

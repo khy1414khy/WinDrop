@@ -235,11 +235,11 @@ cargo build --release -p windrop --bins
 
 | 옵션 | 설명 |
 | :--- | :--- |
-| `--lang en\|ko\|ja\|zh` | Windows 설정과 상관없이 UI 언어를 지정합니다 |
-| `--phy auto\|rtl8812bu\|rtl8188cu\|sim` | 무선 백엔드 (기본값 `auto`) |
+| `--lang <LANG>` | Windows 설정과 상관없이 UI 언어를 지정합니다 (`en`, `ko`, `ja`, `zh`) |
+| `--phy <BACKEND>` | 무선 백엔드 (기본값 `auto`): `rtl8832bu`, `mt7921au`, `rtl8812au`, `mt7612u`, `rtl8821cu`, `rtl8812bu`, `rtl8821au`, `rtl8188cu`, `sim` |
 | `--no-ble` | BLE 감시 없이 AWDL을 계속 깨워 둡니다 |
-| `--name <NAME>` · `--save-dir <PATH>` | AirDrop에 표시할 이름 · 받은 파일 저장 위치 |
-| `--render-showcase [DIR] [--lang all\|en\|ko\|ja\|zh]` | README 쇼케이스 PNG를 다시 렌더링합니다 |
+| `--name <NAME>`<br>`--save-dir <PATH>` | AirDrop 표시 이름 및 받은 파일 저장 위치 |
+| `--render-showcase [DIR]` | README 쇼케이스 PNG를 다시 렌더링합니다 (`--lang all`, `en`, `ko`, `ja`, `zh`) |
 
 `windrop.exe` — 디버깅·테스트용 헤드리스 CLI
 
@@ -253,11 +253,11 @@ cargo build --release -p windrop --bins
 
 | 옵션 | 설명 |
 | :--- | :--- |
-| `--phy auto\|rtl8812bu\|rtl8188cu\|sim\|pcap:PATH` | 무선 백엔드. `sim`과 `pcap:PATH`는 하드웨어 없이 동작합니다. |
+| `--phy <BACKEND>` | 무선 백엔드 (기본값 `auto`): 칩셋 드라이버, `sim`, `pcap:PATH` (`sim`·`pcap:PATH`는 하드웨어 불필요) |
 | `--send <FILE>` | 처음 발견한 AirDrop 기기로 `FILE`을 한 번 보냅니다 |
 | `--no-ble` | BLE 감시 없이 AWDL을 계속 깨워 둡니다 |
 | `--no-toast` | ⚠️ **들어오는 요청을 전부 자동 수락합니다.** 헤드리스 테스트 전용이며 평소에는 쓰지 마세요. |
-| `--name` · `--save-dir` · `--fw` · `--init-table` | 표시 이름, 저장 폴더, 펌웨어·초기화 테이블 직접 지정 |
+| `--name`, `--save-dir`,<br>`--fw`, `--init-table` | 표시 이름, 저장 폴더, 펌웨어·초기화 테이블 직접 지정 |
 
 ---
 
