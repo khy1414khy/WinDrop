@@ -1,0 +1,71 @@
+[package]
+name = "windrop"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[lib]
+name = "windrop"
+path = "src/lib.rs"
+
+[[bin]]
+name = "windrop"
+path = "src/main.rs"
+
+[[bin]]
+name = "windrop-ui"
+path = "src/bin/windrop_ui.rs"
+
+[dependencies]
+tempfile = "3"
+radio-phy = { path = "../radio-phy" }
+rtl8188cu-winusb = { path = "../rtl8188cu-winusb" }
+rtl8812bu-winusb = { path = "../rtl8812bu-winusb" }
+rtl8821cu-winusb = { path = "../rtl8821cu-winusb" }
+rtl8812au-winusb = { path = "../rtl8812au-winusb" }
+rtl8832bu-winusb = { path = "../rtl8832bu-winusb" }
+mt7612u-winusb = { path = "../mt7612u-winusb" }
+mt7921au-winusb = { path = "../mt7921au-winusb" }
+awdl-core = { path = "../awdl-core" }
+airdrop-stack = { path = "../airdrop-stack" }
+win-ui = { path = "../win-ui" }
+thiserror.workspace = true
+log.workspace = true
+nusb = "0.2"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+smoltcp = { version = "0.12", default-features = false, features = ["std", "log", "medium-ip", "medium-ethernet", "proto-ipv6", "socket-tcp", "socket-udp", "multicast"] }
+tokio = { version = "1", features = ["rt-multi-thread", "sync", "time", "macros", "signal"] }
+tokio-rustls = { version = "0.26", default-features = false, features = ["logging", "tls12"] }
+
+[target.'cfg(windows)'.dependencies.windows]
+version = "0.61"
+features = [
+    "Win32_Devices_DeviceAndDriverInstallation",
+    "Win32_Devices_Properties",
+    "Win32_Foundation",
+    "Win32_Graphics_Gdi",
+    "Win32_Graphics_GdiPlus",
+    "Win32_Security",
+    "Win32_Storage_FileSystem",
+    "Win32_System_Console",
+    "Win32_System_LibraryLoader",
+    "Win32_System_Registry",
+    "Win32_System_IO",
+    "Win32_System_Ioctl",
+    "Win32_System_SystemInformation",
+    "Win32_System_Threading",
+    "Win32_UI_HiDpi",
+    "Win32_UI_Input_KeyboardAndMouse",
+    "Win32_UI_Shell",
+    "Win32_UI_WindowsAndMessaging",
+]
+
+[target.'cfg(windows)'.build-dependencies]
+winresource = "0.1"
+
+[dev-dependencies]
+rustls = { version = "0.23", default-features = false, features = ["logging", "std", "tls12"] }
+flate2 = "1"
+plist = "1"

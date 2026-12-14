@@ -1,0 +1,45 @@
+# Rust build artifacts & scratch files (any depth — per-crate target/ dirs hold debug dumps)
+target/
+**/*.rs.bk
+*.pdb
+*.old.exe
+
+# Logs & local diagnostics (may contain device names, MAC / IPv6 addresses, USB serials)
+*.log
+*.etl
+*.dmp
+*.pcap
+*.pcapng
+*.cap
+
+# Local trailer work & review sandboxes (publish only docs/trailers_open/*.mp4)
+/docs/trailers/
+/docs/trailers_open/_preview/
+/.trailer-receive-review/
+
+# Local temp / scratch
+*.tmp
+*.bak
+/tmp/
+/scratch/
+
+# Secrets & local agent/editor settings
+.env
+.env.*
+.claude/settings.local.json
+
+# Local OS / editor clutter
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+
+# Stray temp / build output
+.trailer-*
+dist/
+*.pyc
+docs/trailers/
+docs/trailers/.studio-*
+docs/trailers/.sender-*
+docs/trailers/.slice-*

@@ -1,0 +1,56 @@
+name: Bug Report
+description: Report a bug in WinDrop (wireless driver, AWDL, AirDrop transfer, or GUI)
+labels: ["bug"]
+body:
+  - type: input
+    id: windrop_version
+    attributes:
+      label: WinDrop Version or Commit
+      placeholder: "e.g., v0.1.0 (release zip) or commit SHA"
+    validations:
+      required: true
+  - type: dropdown
+    id: ui_language
+    attributes:
+      label: UI Language
+      options:
+        - English (en)
+        - Korean (ko)
+        - Japanese (ja)
+        - Simplified Chinese (zh)
+        - Headless CLI
+    validations:
+      required: true
+  - type: input
+    id: dongle
+    attributes:
+      label: USB Wi-Fi Dongle Model & VID:PID
+      placeholder: "e.g., NEXI NX-AC1300 (0BDA:B812) / TP-Link Archer T3U (2357:012D)"
+    validations:
+      required: true
+  - type: input
+    id: apple_device
+    attributes:
+      label: Apple Device & OS Version
+      placeholder: "e.g., iPhone 16 Pro (iOS 18.x / iOS 26), MacBook Pro (macOS 15)"
+    validations:
+      required: true
+  - type: input
+    id: windows_version
+    attributes:
+      label: Windows Version & Build
+      placeholder: "e.g., Windows 11 24H2 (Build 26100)"
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened?
+      description: Describe the expected vs actual behavior and steps to reproduce.
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs (`%LOCALAPPDATA%\WinDrop\ui.log` or CLI output)
+      render: text

@@ -1,0 +1,50 @@
+name: CI
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  CARGO_TERM_COLOR: always
+
+jobs:
+  windows-build-and-test:
+    name: Windows x64 (Test + Clippy + Release)
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Rust toolchain
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          components: clippy, rustfmt
+
+      - name: Cache Cargo artifacts
+        uses: Swatinem/rust-cache@v2
+
+      - name: Clippy (zero warnings)
+        run: cargo clippy --workspace --all-targets -- -D warnings
+
+      - name: Workspace test suite
+        run: cargo test --workspace
+
+      - name: Release build (CLI + Dynamic Island GUI)
+        run: cargo build --release -p windrop --bins
+
+      - name: Upload release binaries
+        uses: actions/upload-artifact@v4
+        with:
+          name: windrop-windows-x64-${{ github.sha }}
+          path: |
+            target/release/windrop-ui.exe
+            target/release/windrop.exe
+          if-no-files-found: error
+          retention-days: 14

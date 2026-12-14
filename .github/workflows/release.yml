@@ -1,0 +1,196 @@
+name: Release
+
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  id-token: write
+  attestations: write
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+env:
+  CARGO_TERM_COLOR: always
+
+jobs:
+  windows-release:
+    name: Windows x64 release package
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Rust toolchain
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Cache Cargo artifacts
+        uses: Swatinem/rust-cache@v2
+
+      - name: Workspace test suite
+        run: cargo test --workspace
+
+      - name: Release build (CLI + Dynamic Island GUI)
+        run: cargo build --release -p windrop --bin windrop --bin windrop-ui
+
+      - name: Stage clean release directory
+        id: stage
+        shell: pwsh
+        env:
+          # Passed through the environment (never interpolated into the script) so a ref name cannot inject commands.
+          REF_NAME: ${{ github.ref_name }}
+        run: |
+          $ErrorActionPreference = 'Stop'
+
+          # Tags such as v0.1.0 pass through unchanged; a manual run from a branch like feature/x becomes feature-x.
+          $ref = $env:REF_NAME -replace '[^A-Za-z0-9._-]', '-'
+          "ref=$ref" >> $env:GITHUB_OUTPUT
+
+          $stage = 'dist/stage'
+          if (Test-Path -LiteralPath 'dist') { Remove-Item -LiteralPath 'dist' -Recurse -Force }
+          $docsDir = Join-Path $stage 'docs'
+          New-Item -ItemType Directory -Force -Path $docsDir | Out-Null
+
+          # Root: ONLY the two executables, assets/ and docs/.
+          foreach ($exe in 'windrop-ui.exe', 'windrop.exe') {
+            $src = Join-Path 'target/release' $exe
+            if (-not (Test-Path -LiteralPath $src -PathType Leaf)) { throw "Missing release binary: $src" }
+            Copy-Item -LiteralPath $src -Destination $stage
+          }
+
+          if (-not (Test-Path -LiteralPath 'assets' -PathType Container)) { throw 'Missing assets/ directory' }
+          Copy-Item -LiteralPath 'assets' -Destination $stage -Recurse
+          if (-not (Test-Path -LiteralPath (Join-Path $stage 'assets/windrop.ico') -PathType Leaf)) { throw 'Missing assets/windrop.ico' }
+
+          $docFiles = @(
+            'LICENSE',
+            'THIRD_PARTY_LICENSES.md',
+            'README.md',
+            'docs/i18n/README.ko.md',
+            'docs/i18n/README.ja.md',
+            'docs/i18n/README.zh-CN.md',
+            'docs/CHANGELOG.md',
+            '.github/SECURITY.md'
+          )
+          foreach ($file in $docFiles) {
+            if (-not (Test-Path -LiteralPath $file -PathType Leaf)) { throw "Missing release file: $file" }
+            Copy-Item -LiteralPath $file -Destination $docsDir
+          }
+
+          # Strict verification: no developer tooling anywhere, and nothing but the expected root entries.
+          $forbidden = 'start_devkit.bat', 'start_sim_test.bat', 'start_windrop_cli.bat', 'zadig.exe'
+          $bad = Get-ChildItem -LiteralPath $stage -Recurse -File | Where-Object {
+            $n = $_.Name.ToLowerInvariant()
+            $n -like 'windrop-devkit*' -or $forbidden -contains $n
+          }
+          if ($bad) { throw "Developer tools found in end-user staging directory: $($bad.FullName -join ', ')" }
+
+          $expectedRoot = 'assets', 'docs', 'windrop-ui.exe', 'windrop.exe'
+          $actualRoot = (Get-ChildItem -LiteralPath $stage -Force).Name | Sort-Object
+          if (($actualRoot -join '|') -ne (($expectedRoot | Sort-Object) -join '|')) {
+            throw "Unexpected staging root contents: $($actualRoot -join ', ')"
+          }
+          Get-ChildItem -LiteralPath $stage -Recurse | ForEach-Object { $_.FullName.Substring((Resolve-Path $stage).Path.Length + 1) }
+
+      - name: Package portable zip
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $ref = '${{ steps.stage.outputs.ref }}'
+          $name = "WinDrop-$ref-windows-x64"
+          $stage = (Resolve-Path 'dist/stage').Path
+          $zip = Join-Path (Resolve-Path 'dist').Path "$name-portable.zip"
+
+          # Zip with a single top-level folder (WinDrop-<ref>-windows-x64/) and forward-slash entry names.
+          Add-Type -AssemblyName System.IO.Compression
+          Add-Type -AssemblyName System.IO.Compression.FileSystem
+          $archive = [System.IO.Compression.ZipFile]::Open($zip, 'Create')
+          try {
+            Get-ChildItem -LiteralPath $stage -Recurse -File | ForEach-Object {
+              $rel = $_.FullName.Substring($stage.Length + 1).Replace('\', '/')
+              [void][System.IO.Compression.ZipFileExtensions]::CreateEntryFromFile($archive, $_.FullName, "$name/$rel", [System.IO.Compression.CompressionLevel]::Optimal)
+            }
+          } finally {
+            $archive.Dispose()
+          }
+          Get-Item -LiteralPath $zip | Format-List Name, Length
+
+      - name: Build Inno Setup installer
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $ref = '${{ steps.stage.outputs.ref }}'
+
+          $iscc = (Get-Command iscc.exe -ErrorAction SilentlyContinue).Source
+          if (-not $iscc) {
+            $candidates = @(
+              'C:\Program Files (x86)\Inno Setup 6\ISCC.exe',
+              'C:\Program Files\Inno Setup 6\ISCC.exe'
+            )
+            $iscc = $candidates | Where-Object { Test-Path -LiteralPath $_ } | Select-Object -First 1
+          }
+          if (-not $iscc) {
+            choco install innosetup -y --no-progress
+            $iscc = 'C:\Program Files (x86)\Inno Setup 6\ISCC.exe'
+          }
+          if (-not (Test-Path -LiteralPath $iscc)) { throw 'ISCC.exe (Inno Setup 6) not found' }
+          Write-Host "Using $iscc"
+
+          # StageDir is resolved relative to installer/windrop.iss, so ..\dist\stage == dist/stage.
+          & $iscc "/DAppVersion=$ref" '/DStageDir=..\dist\stage' 'installer\windrop.iss'
+          if ($LASTEXITCODE -ne 0) { throw "ISCC failed with exit code $LASTEXITCODE" }
+
+          $setup = "dist/WinDrop-$ref-windows-x64-setup.exe"
+          if (-not (Test-Path -LiteralPath $setup -PathType Leaf)) { throw "Installer was not produced: $setup" }
+
+      - name: Generate SHA256SUMS.txt
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $ref = '${{ steps.stage.outputs.ref }}'
+          $names = @("WinDrop-$ref-windows-x64-setup.exe", "WinDrop-$ref-windows-x64-portable.zip")
+
+          # sha256sum-compatible lines ("<hash>  <file>", LF endings) so `sha256sum -c SHA256SUMS.txt` also works.
+          $lines = foreach ($n in $names) {
+            $path = Join-Path 'dist' $n
+            if (-not (Test-Path -LiteralPath $path -PathType Leaf)) { throw "Missing release asset: $path" }
+            $hash = (Get-FileHash -LiteralPath $path -Algorithm SHA256).Hash.ToLowerInvariant()
+            "$hash  $n"
+          }
+          Set-Content -LiteralPath 'dist/SHA256SUMS.txt' -Value (($lines -join "`n") + "`n") -Encoding ascii -NoNewline
+          Get-Content -LiteralPath 'dist/SHA256SUMS.txt'
+
+      - name: Attest build provenance
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: actions/attest-build-provenance@v2
+        with:
+          subject-path: |
+            dist/WinDrop-*-setup.exe
+            dist/WinDrop-*-portable.zip
+
+      - name: Upload release files as workflow artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: windrop-release-package
+          path: |
+            dist/WinDrop-*-setup.exe
+            dist/WinDrop-*-portable.zip
+            dist/SHA256SUMS.txt
+          if-no-files-found: error
+
+      # GitHub Releases need a tag: manual runs from a branch stop at the artifact above (dry run).
+      - name: Publish GitHub Release
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          name: WinDrop ${{ github.ref_name }}
+          files: |
+            dist/WinDrop-*-setup.exe
+            dist/WinDrop-*-portable.zip
+            dist/SHA256SUMS.txt
+          fail_on_unmatched_files: true
+          generate_release_notes: true
+          prerelease: ${{ contains(github.ref_name, '-') }}

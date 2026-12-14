@@ -1,0 +1,11 @@
+[package]
+name = "awdl-core"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[dependencies]
+radio-phy = { path = "../radio-phy" }
+thiserror.workspace = true
+log.workspace = true

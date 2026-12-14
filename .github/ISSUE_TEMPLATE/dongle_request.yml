@@ -1,0 +1,28 @@
+name: USB Wi-Fi Dongle Support Request
+description: Request adding a new VID:PID or chipset to WinDrop
+labels: ["hardware", "enhancement"]
+body:
+  - type: input
+    id: model
+    attributes:
+      label: Dongle Brand & Model Name
+      placeholder: "e.g., TP-Link Archer T3U Plus v2"
+    validations:
+      required: true
+  - type: input
+    id: vid_pid
+    attributes:
+      label: USB VID:PID (from WinDrop Dongle Settings or Device Manager)
+      placeholder: "e.g., 2357:0138"
+    validations:
+      required: true
+  - type: input
+    id: chipset
+    attributes:
+      label: Chipset (if known)
+      placeholder: "e.g., RTL8812BU / RTL8822BU / RTL8821CU / MT7921AU"
+  - type: textarea
+    id: notes
+    attributes:
+      label: Additional Details
+      description: Paste any relevant Linux `rtw88` / `mt76` info or Windows Hardware IDs.

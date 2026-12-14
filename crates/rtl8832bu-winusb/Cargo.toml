@@ -1,0 +1,11 @@
+[package]
+name = "rtl8832bu-winusb"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.89"
+license = "GPL-2.0-or-later"
+description = "RTL8832BU / RTL8852BU WinUSB radio backend for WinDrop"
+
+[dependencies]
+radio-phy = { path = "../radio-phy" }
+nusb = "0.2"

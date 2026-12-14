@@ -1,0 +1,26 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/radio-phy",
+    "crates/rtl8188cu-winusb",
+    "crates/rtl8812bu-winusb",
+    "crates/rtl8821cu-winusb",
+    "crates/rtl8812au-winusb",
+    "crates/rtl8832bu-winusb",
+    "crates/mt7612u-winusb",
+    "crates/mt7921au-winusb",
+    "crates/awdl-core",
+    "crates/airdrop-stack",
+    "crates/win-ui",
+    "crates/app",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.89"
+license = "GPL-2.0-or-later"
+
+[workspace.dependencies]
+thiserror = "2"
+log = "0.4"

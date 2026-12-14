@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>WinDrop — AirDrop for Windows, iPhone → PC</title>
+<meta name="description" content="WinDrop is native AirDrop for Windows. Receive files from an iPhone on a Windows PC over 5 GHz AWDL with a supported USB Wi-Fi dongle. No cloud, nothing to install on the phone, 1-click WinUSB setup.">
+<style>
+:root{
+  --bg:#FFFFFF; --bg2:#F6F8FA; --line:#D0D7DE; --ink:#1F2328; --muted:#59636E;
+  --accent:#0067C0; --accent-ink:#FFFFFF; --accent-hover:#005AA8;
+  --mono:ui-monospace,"Cascadia Mono","SFMono-Regular",Consolas,monospace;
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --bg:#0D1117; --bg2:#161B22; --line:#30363D; --ink:#E6EDF3; --muted:#8D96A0;
+    --accent:#4493F8; --accent-ink:#0D1117; --accent-hover:#6CA9FA;
+  }
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:72px}
+body{
+  margin:0;background:var(--bg);color:var(--ink);
+  font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI Variable","Segoe UI","Apple SD Gothic Neo","Malgun Gothic","Hiragino Sans","Yu Gothic UI","Microsoft YaHei",system-ui,sans-serif;
+}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:4px}
+.wrap{max-width:980px;margin:0 auto;padding:0 24px}
+img{display:block;max-width:100%;height:auto}
+
+/* top bar */
+header.top{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--line)}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;height:56px}
+.brand{display:inline-flex;align-items:center;gap:10px;font-weight:600;color:var(--ink);font-size:17px}
+.brand:hover{text-decoration:none}
+nav.links{display:flex;align-items:center;gap:20px;font-size:14px}
+nav.links a{color:var(--muted)}
+nav.links a:hover{color:var(--ink);text-decoration:none}
+
+/* sections */
+section{padding:48px 0;border-bottom:1px solid var(--line)}
+h1{font-size:40px;line-height:1.2;margin:0 0 12px;font-weight:600;letter-spacing:-.01em}
+h2{font-size:24px;line-height:1.3;margin:0 0 8px;font-weight:600}
+h3{font-size:17px;margin:0 0 6px;font-weight:600}
+p{margin:0 0 12px}
+.sub{color:var(--muted);max-width:720px;margin-bottom:24px}
+
+/* hero */
+.hero{padding:48px 0 32px;text-align:center;border-bottom:0}
+.hero .logo{display:block;width:64px;height:64px;margin:0 auto 16px}
+.hero .tagline{font-size:19px;color:var(--muted);max-width:680px;margin:0 auto 20px}
+.badges{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:0 0 20px;padding:0;list-style:none}
+.badges li{font-size:13px;line-height:1;padding:6px 10px;border:1px solid var(--line);border-radius:999px;background:var(--bg2);color:var(--muted)}
+.lang{display:inline-flex;border:1px solid var(--line);border-radius:6px;overflow:hidden;margin-bottom:20px}
+.lang button{
+  font:inherit;font-size:13px;line-height:1;padding:8px 12px;border:0;border-right:1px solid var(--line);
+  background:var(--bg);color:var(--muted);cursor:pointer;
+}
+.lang button:last-child{border-right:0}
+.lang button:hover{background:var(--bg2);color:var(--ink)}
+.lang button[aria-pressed="true"]{background:var(--bg2);color:var(--ink);font-weight:600}
+.cta{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+.btn{
+  display:inline-flex;align-items:center;font:inherit;font-size:15px;font-weight:600;
+  padding:9px 18px;border-radius:6px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;
+}
+.btn:hover{background:var(--bg2);text-decoration:none}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.btn.primary:hover{background:var(--accent-hover);border-color:var(--accent-hover)}
+
+/* screenshots */
+.shots{padding-top:8px}
+.frame{border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#0D1117}
+.frame img{width:100%}
+.fig{margin:0}
+.fig figcaption{margin-top:10px;font-size:14px;color:var(--muted)}
+.fig figcaption b{color:var(--ink)}
+.fig.hero-shot{max-width:780px;margin:0 auto}
+.fig.hero-shot figcaption{text-align:center}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.cols3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.cols3 .frame{display:flex;align-items:center;justify-content:center;aspect-ratio:4/3;padding:12px;background:var(--bg2)}
+.cols3 .frame img{width:100%;height:100%;object-fit:contain}
+.tag{
+  display:inline-block;font-size:12px;font-weight:600;color:var(--muted);
+  border:1px solid var(--line);border-radius:4px;padding:1px 8px;margin-left:6px;background:var(--bg);vertical-align:1px;
+}
+.tag.primary{color:var(--accent);border-color:var(--accent)}
+.note{
+  margin:16px 0 0;padding:10px 14px;font-size:14px;color:var(--muted);
+  border-left:3px solid var(--line);background:var(--bg2);
+}
+.subhead{font-size:13px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.04em;margin:32px 0 12px}
+
+/* features */
+.features{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:12px 32px}
+.features li{padding-left:0}
+.features li>b{display:block}
+.features li>span{color:var(--muted);font-size:15px}
+.steps li>b{display:block}
+
+/* steps */
+.steps{margin:0;padding:0;list-style:none;counter-reset:s;display:grid;gap:12px}
+.steps li{counter-increment:s;position:relative;padding:14px 16px 14px 56px;border:1px solid var(--line);border-radius:8px;background:var(--bg2)}
+.steps li::before{
+  content:counter(s);position:absolute;left:16px;top:14px;width:28px;height:28px;border-radius:50%;
+  background:var(--accent);color:var(--accent-ink);font-weight:600;font-size:14px;display:flex;align-items:center;justify-content:center;
+}
+.steps li span{display:block;color:var(--muted);font-size:15px}
+
+/* table */
+.tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:8px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:10px 16px;border-bottom:1px solid var(--line);white-space:nowrap}
+tbody tr:last-child td{border-bottom:0}
+thead th{background:var(--bg2);font-weight:600;font-size:13px;color:var(--muted)}
+td.chip{font-family:var(--mono);font-size:14px}
+code{font-family:var(--mono);font-size:.9em;background:var(--bg2);border:1px solid var(--line);border-radius:4px;padding:1px 5px}
+
+/* install */
+.card{border:1px solid var(--line);border-radius:8px;padding:20px 24px;background:var(--bg2)}
+.card.rec{border-color:var(--accent)}
+.card p{color:var(--muted);font-size:15px;margin:0}
+
+/* demo videos */
+.tabs{display:flex;flex-wrap:wrap;border:1px solid var(--line);border-radius:6px;overflow:hidden;margin:0 0 14px;background:var(--bg)}
+.tabs button{
+  flex:1 1 0;min-width:120px;font:inherit;font-size:14px;padding:9px 12px;border:0;border-right:1px solid var(--line);
+  background:var(--bg);color:var(--muted);cursor:pointer;
+}
+.tabs button:last-child{border-right:0}
+.tabs button:hover{background:var(--bg2);color:var(--ink)}
+.tabs button[aria-selected="true"]{background:var(--accent);color:var(--accent-ink);font-weight:600}
+.video{display:block;width:100%;aspect-ratio:16/9;background:#000;border:1px solid var(--line);border-radius:8px}
+.caption{color:var(--muted);font-size:14px;margin:10px 0 0}
+
+/* footer */
+footer{background:var(--bg2);padding:32px 0 40px;font-size:13px;color:var(--muted)}
+footer p{max-width:780px}
+footer .flinks{display:flex;flex-wrap:wrap;gap:16px;margin-bottom:16px;font-size:14px}
+
+@media (max-width:720px){
+  h1{font-size:30px}
+  .cols,.cols3,.features{grid-template-columns:1fr}
+  nav.links .hide-s{display:none}
+  .tabs button{flex-basis:50%;border-bottom:1px solid var(--line)}
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#top">
+      <svg width="24" height="24" viewBox="0 0 64 64" aria-hidden="true"><use href="#logo"/></svg>
+      WinDrop
+    </a>
+    <nav class="links" aria-label="Main">
+      <a class="hide-s" href="#shots" data-i18n="nav_shots">Screenshots</a>
+      <a class="hide-s" href="#features" data-i18n="nav_features">Features</a>
+      <a class="hide-s" href="#quickstart" data-i18n="nav_qs">Quick Start</a>
+      <a class="hide-s" href="#chipsets" data-i18n="nav_chipsets">Chipsets</a>
+      <a href="#install" data-i18n="nav_install">Install</a>
+    </nav>
+  </div>
+</header>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="logo" viewBox="0 0 64 64">
+      <rect x="4" y="4" width="26" height="26" rx="6" fill="#0A84FF"/>
+      <rect x="34" y="4" width="26" height="26" rx="6" fill="#0A84FF"/>
+      <rect x="4" y="34" width="26" height="26" rx="6" fill="#0A84FF"/>
+      <g fill="none" stroke="#32D2F0" stroke-width="4" stroke-linecap="round">
+        <path d="M38 58a20 20 0 0 1 20-20"/>
+        <path d="M38 48a10 10 0 0 1 10-10"/>
+      </g>
+      <circle cx="40" cy="56" r="3" fill="#32D2F0"/>
+    </symbol>
+  </defs>
+</svg>
+
+<main id="top">
+
+<section class="hero">
+  <div class="wrap">
+    <svg class="logo" viewBox="0 0 64 64" role="img" aria-label="WinDrop"><use href="#logo"/></svg>
+    <h1>WinDrop</h1>
+    <p class="tagline" data-i18n="tagline">Native AirDrop for Windows. Receive from your iPhone over 5&nbsp;GHz AWDL, with nothing to install on the phone.</p>
+    <ul class="badges">
+      <li>Windows 10/11</li>
+      <li>GPL-2.0</li>
+      <li>5 GHz AWDL</li>
+      <li data-i18n="badge_chips">5 Verified Chipsets</li>
+    </ul>
+    <div class="lang" role="group" aria-label="Language">
+      <button type="button" data-lang="en" lang="en">EN</button>
+      <button type="button" data-lang="ko" lang="ko">한국어</button>
+      <button type="button" data-lang="ja" lang="ja">日本語</button>
+      <button type="button" data-lang="zh" lang="zh">简体中文</button>
+    </div>
+    <div class="cta">
+      <a class="btn primary" id="dlSetup" href="../../releases" data-i18n="cta_setup">Download Setup (.exe)</a>
+      <a class="btn" id="dlPortable" href="../../releases" data-i18n="cta_portable">Portable (.zip)</a>
+      <a class="btn" id="repoLink" href="../" data-i18n="cta_gh">View on GitHub</a>
+    </div>
+  </div>
+</section>
+
+<section class="shots" id="shots">
+  <div class="wrap">
+    <figure class="fig hero-shot">
+      <div class="frame"><img id="showcase" src="./assets/showcase-en.png" width="2048" height="2148" alt="WinDrop Dynamic Island UI" data-i18n-alt="showcase_alt"></div>
+      <figcaption data-i18n="showcase_cap">WinDrop Dynamic Island UI — receive, send, and 1-click dongle setup</figcaption>
+    </figure>
+
+    <h2 class="subhead" data-i18n="cap_h">Real Workflow Captures</h2>
+    <div class="cols">
+      <figure class="fig">
+        <div class="frame"><img src="./assets/capture-iphone-to-pc.png" width="1920" height="1080" loading="lazy" alt="iPhone to PC" data-i18n-alt="c1_alt"></div>
+        <figcaption><b data-i18n="c1_t">iPhone → PC</b><span class="tag primary" data-i18n="c1_tag">Primary</span><br><span data-i18n="c1_p">Share → AirDrop → <b>WinDrop PC</b> on the iPhone; the Dynamic Island shows the receive on Windows.</span></figcaption>
+      </figure>
+      <figure class="fig">
+        <div class="frame"><img src="./assets/capture-pc-to-iphone.png" width="1920" height="1080" loading="lazy" alt="PC to iPhone" data-i18n-alt="c2_alt"></div>
+        <figcaption><b data-i18n="c2_t">PC → iPhone</b><span class="tag" data-i18n="c2_tag">Drag &amp; Drop</span><br><span data-i18n="c2_p">Drop files on the island and pick the iPhone. Set the iPhone to <b>Everyone for 10 Minutes</b> first; iOS then shows a text-only accept alert, without a preview thumbnail.</span></figcaption>
+      </figure>
+    </div>
+
+    <h2 class="subhead" data-i18n="st_h">Individual App States</h2>
+    <div class="cols3">
+      <figure class="fig">
+        <div class="frame"><img src="./assets/state_ask.png" width="856" height="392" loading="lazy" alt="Incoming request" data-i18n-alt="s1"></div>
+        <figcaption data-i18n="s1">Incoming request</figcaption>
+      </figure>
+      <figure class="fig">
+        <div class="frame"><img src="./assets/state_uploading.png" width="792" height="232" loading="lazy" alt="Receiving" data-i18n-alt="s2"></div>
+        <figcaption data-i18n="s2">Receiving</figcaption>
+      </figure>
+      <figure class="fig">
+        <div class="frame"><img src="./assets/state_dongle.png" width="944" height="636" loading="lazy" alt="Dongle settings" data-i18n-alt="s3"></div>
+        <figcaption data-i18n="s3">Dongle settings</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section id="features">
+  <div class="wrap">
+    <h2 data-i18n="ft_h">Key Features</h2>
+    <p class="sub" data-i18n="ft_p">Receiving from an iPhone is the primary, fully native path. Sending back is secondary.</p>
+    <ul class="features">
+      <li><b data-i18n="f1_t">Native Share Sheet</b><span data-i18n="f1_p">Your PC shows up in the iPhone's AirDrop sheet. Nothing to install on the phone.</span></li>
+      <li><b data-i18n="f2_t">Fast 5 GHz AWDL</b><span data-i18n="f2_p">Up to 4.49 MB/s measured on RTL8832BU and 4.0 MB/s on MT7921AU. No cloud, no shared router.</span></li>
+      <li><b data-i18n="f3_t">Accept first</b><span data-i18n="f3_p">Every request needs your click on <b>Accept</b>. Files land in <code>Downloads\AirDrop</code>.</span></li>
+      <li><b data-i18n="f4_t">Send back</b><span data-i18n="f4_p">Drop files or folders on the floating bar, or use tray → Send Files to iPhone…</span></li>
+      <li><b data-i18n="f5_t">Links and text</b><span data-i18n="f5_p">URLs and text from the iPhone are copied to the clipboard. Links are never opened automatically.</span></li>
+      <li><b data-i18n="f6_t">1-click WinUSB setup</b><span data-i18n="f6_p">Binds Windows' own <code>winusb.inf</code>. <b>Restore Wi-Fi</b> reverts it in one click.</span></li>
+      <li><b data-i18n="f7_t">Stays out of the way</b><span data-i18n="f7_p">A tray app with a Dynamic Island-style bar. Your PC's own Ethernet and Wi-Fi are never touched.</span></li>
+      <li><b data-i18n="f8_t">Native UI in 4 languages</b><span data-i18n="f8_p">English, Korean, Japanese and Simplified Chinese, following your Windows language.</span></li>
+    </ul>
+    <p class="note" data-i18n="hw_note"><b>Hardware required.</b> WinDrop needs a dedicated supported USB Wi-Fi dongle while it runs. Once switched to WinDrop, the dongle does AirDrop only (it is not an internet adapter) until you click <b>Restore Wi-Fi</b>.</p>
+  </div>
+</section>
+
+<section id="quickstart">
+  <div class="wrap">
+    <h2 data-i18n="qs_h">Quick Start</h2>
+    <p class="sub" data-i18n="qs_p">Three steps. You need Windows 10 (2004 or later) or Windows 11 on x64 and one supported dongle.</p>
+    <ol class="steps">
+      <li><b data-i18n="qs1_t">Install WinDrop</b><span data-i18n="qs1_p">Run <code>Setup.exe</code> (or unzip the portable build) and plug in a supported USB Wi-Fi dongle.</span></li>
+      <li><b data-i18n="qs2_t">Set up the dongle, once</b><span data-i18n="qs2_p">Tray icon → <b>Wi-Fi Dongle Settings…</b> → <b>Set Up WinDrop</b>, then approve the Windows administrator prompt.</span></li>
+      <li><b data-i18n="qs3_t">AirDrop</b><span data-i18n="qs3_p"><b>iPhone → PC:</b> Share → AirDrop → WinDrop PC, then click <b>Accept</b> on the PC. <b>PC → iPhone:</b> first set the iPhone's AirDrop Receiving to <b>Everyone for 10 Minutes</b> (Control Center or Settings → General → AirDrop), then drop files on the island, pick the iPhone and tap Accept.</span></li>
+    </ol>
+    <p class="note" data-i18n="qs_note">A Windows PC is not in Apple Contacts, so iOS shows a text-only AirDrop accept alert for PC → iPhone, without a media preview thumbnail.</p>
+  </div>
+</section>
+
+<section id="chipsets">
+  <div class="wrap">
+    <h2 data-i18n="cs_h">Verified USB Wi-Fi chipsets</h2>
+    <p class="sub" data-i18n="cs_p">Any adapter built on one of these chipsets, connected over USB. Match your adapter's VID:PID, because vendors reuse model names across hardware revisions.</p>
+    <div class="tablewrap">
+      <table>
+        <thead>
+          <tr>
+            <th data-i18n="th_chip">Chipset</th>
+            <th data-i18n="th_vendor">Vendor</th>
+            <th data-i18n="th_gen">Generation</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td class="chip">MT7921AU</td><td>MediaTek</td><td>Wi-Fi 6</td></tr>
+          <tr><td class="chip">RTL8832BU / 8852BU</td><td>Realtek</td><td>Wi-Fi 6</td></tr>
+          <tr><td class="chip">RTL8812AU</td><td>Realtek</td><td>Wi-Fi 5</td></tr>
+          <tr><td class="chip">MT7612U / 7662U</td><td>MediaTek</td><td>Wi-Fi 5</td></tr>
+          <tr><td class="chip">RTL8811CU / 8821CU</td><td>Realtek</td><td>Wi-Fi 5</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note" data-i18n="cs_note"><b>Use a 5 GHz USB Wi-Fi adapter for real-world transfer speeds (3–4+ MB/s).</b> 2.4 GHz-only dongles are much slower and are intended only for basic compatibility/testing.</p>
+  </div>
+</section>
+
+<section id="install">
+  <div class="wrap">
+    <h2 data-i18n="in_h">Installation</h2>
+    <p class="sub" data-i18n="in_p">Download from GitHub Releases. Tagged versions publish both builds plus <code>SHA256SUMS.txt</code>.</p>
+    <div class="cols">
+      <div class="card rec">
+        <h3><span data-i18n="in1_t">Setup.exe</span><span class="tag primary" data-i18n="in_rec">Recommended</span></h3>
+        <p data-i18n="in1_p">Per-user install with no administrator prompt. Start menu entry and optional autostart.</p>
+      </div>
+      <div class="card">
+        <h3><span data-i18n="in2_t">Portable.zip</span></h3>
+        <p data-i18n="in2_p">Unzip anywhere and run <code>windrop-ui.exe</code>. Nothing is installed.</p>
+      </div>
+    </div>
+    <p class="note" data-i18n="dl_note">This open-source release is not code-signed, so Windows SmartScreen may warn on first run (<i>More info → Run anyway</i>). Verify downloads with <code>SHA256SUMS.txt</code> and the GitHub build provenance attestation.</p>
+    <div class="cta" style="justify-content:flex-start;margin-top:20px">
+      <a class="btn primary" id="dlSetup2" href="../../releases" data-i18n="cta_setup">Download Setup (.exe)</a>
+      <a class="btn" id="dlPortable2" href="../../releases" data-i18n="cta_portable">Portable (.zip)</a>
+    </div>
+  </div>
+</section>
+
+<section id="videos" style="border-bottom:0">
+  <div class="wrap">
+    <h2 data-i18n="demo_h">Demo Videos</h2>
+    <p class="sub" data-i18n="demo_p">Short silent clips, from a quick loop to a look under the hood.</p>
+    <div class="tabs" role="tablist" id="tabs"></div>
+    <video class="video" id="trVideo" muted loop playsinline controls preload="metadata" poster="./assets/capture-iphone-to-pc.png"></video>
+    <p class="caption"><span id="trCap"></span> · <a href="./trailers_open/index.html" data-i18n="tr_all">Open the trailer gallery</a></p>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="flinks">
+      <a href="../LICENSE">LICENSE</a>
+      <a href="../THIRD_PARTY_LICENSES.md">THIRD_PARTY_LICENSES</a>
+    </div>
+    <p data-i18n="ft_lic">Licensed under GPL-2.0-or-later. See LICENSE and THIRD_PARTY_LICENSES.md for details.</p>
+    <p data-i18n="ft_tm">WinDrop is an independent open-source project and is not affiliated with, endorsed by, or sponsored by Apple Inc. Apple and AirDrop are trademarks of Apple Inc., registered in the U.S. and other countries. They are used here only to describe compatibility (nominative fair use).</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+"use strict";
+
+var TR=[
+  {file:"01_hero_flagship_trailer.mp4"},
+  {file:"02_live_receive_send_flow.mp4"},
+  {file:"03_under_the_hood_awdl.mp4"},
+  {file:"04_devkit_and_chipset_arsenal.mp4"},
+  {file:"05_punchy_github_hero_loop.mp4"}
+];
+
+var I18N={
+en:{
+  nav_shots:"Screenshots",nav_features:"Features",nav_qs:"Quick Start",nav_chipsets:"Chipsets",nav_install:"Install",
+  tagline:"Native AirDrop for Windows. Receive from your iPhone over 5&nbsp;GHz AWDL, with nothing to install on the phone.",
+  badge_chips:"5 Verified Chipsets",
+  cta_setup:"Download Setup (.exe)",cta_portable:"Portable (.zip)",cta_gh:"View on GitHub",
+  showcase_alt:"WinDrop Dynamic Island UI (English)",
+  showcase_cap:"WinDrop Dynamic Island UI — receive, send, and 1-click dongle setup",
+  cap_h:"Real Workflow Captures",
+  c1_t:"iPhone → PC",c1_tag:"Primary",c1_alt:"iPhone to PC: AirDrop sheet and Windows receiving",
+  c1_p:"Share → AirDrop → <b>WinDrop PC</b> on the iPhone; the Dynamic Island shows the receive on Windows.",
+  c2_t:"PC → iPhone",c2_tag:"Drag & Drop",c2_alt:"PC to iPhone: Windows sending and iPhone accept alert",
+  c2_p:"Drop files on the island and pick the iPhone. Set the iPhone to <b>Everyone for 10 Minutes</b> first; iOS then shows a text-only accept alert, without a preview thumbnail.",
+  st_h:"Individual App States",s1:"Incoming request",s2:"Receiving",s3:"Dongle settings",
+  ft_h:"Key Features",ft_p:"Receiving from an iPhone is the primary, fully native path. Sending back is secondary.",
+  f1_t:"Native Share Sheet",f1_p:"Your PC shows up in the iPhone's AirDrop sheet. Nothing to install on the phone.",
+  f2_t:"Fast 5 GHz AWDL",f2_p:"Up to 4.49 MB/s measured on RTL8832BU and 4.0 MB/s on MT7921AU. No cloud, no shared router.",
+  f3_t:"Accept first",f3_p:"Every request needs your click on <b>Accept</b>. Files land in <code>Downloads\\AirDrop</code>.",
+  f4_t:"Send back",f4_p:"Drop files or folders on the floating bar, or use tray → Send Files to iPhone…",
+  f5_t:"Links and text",f5_p:"URLs and text from the iPhone are copied to the clipboard. Links are never opened automatically.",
+  f6_t:"1-click WinUSB setup",f6_p:"Binds Windows' own <code>winusb.inf</code>. <b>Restore Wi-Fi</b> reverts it in one click.",
+  f7_t:"Stays out of the way",f7_p:"A tray app with a Dynamic Island-style bar. Your PC's own Ethernet and Wi-Fi are never touched.",
+  f8_t:"Native UI in 4 languages",f8_p:"English, Korean, Japanese and Simplified Chinese, following your Windows language.",
+  hw_note:"<b>Hardware required.</b> WinDrop needs a dedicated supported USB Wi-Fi dongle while it runs. Once switched to WinDrop, the dongle does AirDrop only (it is not an internet adapter) until you click <b>Restore Wi-Fi</b>.",
+  qs_h:"Quick Start",qs_p:"Three steps. You need Windows 10 (2004 or later) or Windows 11 on x64 and one supported dongle.",
+  qs1_t:"Install WinDrop",qs1_p:"Run <code>Setup.exe</code> (or unzip the portable build) and plug in a supported USB Wi-Fi dongle.",
+  qs2_t:"Set up the dongle, once",qs2_p:"Tray icon → <b>Wi-Fi Dongle Settings…</b> → <b>Set Up WinDrop</b>, then approve the Windows administrator prompt.",
+  qs3_t:"AirDrop",qs3_p:"<b>iPhone → PC:</b> Share → AirDrop → WinDrop PC, then click <b>Accept</b> on the PC. <b>PC → iPhone:</b> first set the iPhone's AirDrop Receiving to <b>Everyone for 10 Minutes</b> (Control Center or Settings → General → AirDrop), then drop files on the island, pick the iPhone and tap Accept.",
+  qs_note:"A Windows PC is not in Apple Contacts, so iOS shows a text-only AirDrop accept alert for PC → iPhone, without a media preview thumbnail.",
+  cs_h:"Verified USB Wi-Fi chipsets",cs_p:"Any adapter built on one of these chipsets, connected over USB. Match your adapter's VID:PID, because vendors reuse model names across hardware revisions.",
+  cs_note:"<b>Use a 5 GHz USB Wi-Fi adapter for real-world transfer speeds (3–4+ MB/s).</b> 2.4 GHz-only dongles are much slower and are intended only for basic compatibility/testing.",
+  th_chip:"Chipset",th_vendor:"Vendor",th_gen:"Generation",
+  in_h:"Installation",in_p:"Download from GitHub Releases. Tagged versions publish both builds plus <code>SHA256SUMS.txt</code>.",
+  in1_t:"Setup.exe",in_rec:"Recommended",in1_p:"Per-user install with no administrator prompt. Start menu entry and optional autostart.",
+  in2_t:"Portable.zip",in2_p:"Unzip anywhere and run <code>windrop-ui.exe</code>. Nothing is installed.",
+  dl_note:"This open-source release is not code-signed, so Windows SmartScreen may warn on first run (<i>More info → Run anyway</i>). Verify downloads with <code>SHA256SUMS.txt</code> and the GitHub build provenance attestation.",
+  demo_h:"Demo Videos",demo_p:"Short silent clips, from a quick loop to a look under the hood.",
+  tr_all:"Open the trailer gallery",
+  tr:[["Flagship","Flagship trailer"],["Live flow","Live receive and send flow"],["Under the hood","Under the hood: AWDL"],["Chipsets","Dev kit and chipset arsenal"],["Quick loop","Short hero loop"]],
+  ft_lic:"Licensed under GPL-2.0-or-later. See LICENSE and THIRD_PARTY_LICENSES.md for details.",
+  ft_tm:"WinDrop is an independent open-source project and is not affiliated with, endorsed by, or sponsored by Apple Inc. Apple and AirDrop are trademarks of Apple Inc., registered in the U.S. and other countries. They are used here only to describe compatibility (nominative fair use)."
+},
+ko:{
+  nav_shots:"스크린샷",nav_features:"기능",nav_qs:"빠른 시작",nav_chipsets:"칩셋",nav_install:"설치",
+  tagline:"Windows용 네이티브 AirDrop. 5&nbsp;GHz AWDL로 iPhone의 파일을 받고, 휴대폰에는 아무것도 설치하지 않습니다.",
+  badge_chips:"검증된 칩셋 5종",
+  cta_setup:"설치 프로그램 (.exe) 받기",cta_portable:"포터블 (.zip)",cta_gh:"GitHub에서 보기",
+  showcase_alt:"WinDrop Dynamic Island UI (한국어)",
+  showcase_cap:"WinDrop 다이나믹 아일랜드 UI — 수신, 송신, 원클릭 동글 설정",
+  cap_h:"실제 작동 장면",
+  c1_t:"iPhone → PC",c1_tag:"주 경로",c1_alt:"iPhone에서 PC로: AirDrop 시트와 Windows 수신 화면",
+  c1_p:"iPhone에서 공유 → AirDrop → <b>WinDrop PC</b>를 누르면, Windows의 Dynamic Island에 수신 진행률이 표시됩니다.",
+  c2_t:"PC → iPhone",c2_tag:"드래그 앤 드롭",c2_alt:"PC에서 iPhone으로: Windows 전송 화면과 iPhone 수락 알림",
+  c2_p:"Island 위로 파일을 끌어다 놓고 iPhone을 고릅니다. 먼저 iPhone을 <b>모든 사람에 대해 10분 동안</b>으로 설정해야 하며, iOS에는 미리보기 썸네일 없이 텍스트만 있는 수락 알림이 표시됩니다.",
+  st_h:"앱 상태별 화면",s1:"수신 요청",s2:"수신 중",s3:"동글 설정",
+  ft_h:"주요 기능",ft_p:"iPhone에서 받는 방향이 주된 완전 네이티브 경로이고, 다시 보내기는 보조 경로입니다.",
+  f1_t:"네이티브 공유 시트",f1_p:"iPhone의 AirDrop 목록에 내 PC가 나타납니다. 휴대폰에는 아무것도 설치하지 않습니다.",
+  f2_t:"빠른 5 GHz AWDL",f2_p:"실측 최대 RTL8832BU 4.49 MB/s, MT7921AU 4.0 MB/s. 클라우드도, 공유기도 필요 없습니다.",
+  f3_t:"먼저 수락",f3_p:"모든 요청은 <b>수락</b>을 눌러야 진행됩니다. 파일은 <code>Downloads\\AirDrop</code>에 저장됩니다.",
+  f4_t:"다시 보내기",f4_p:"플로팅 바에 파일이나 폴더를 끌어다 놓거나, 트레이 → iPhone으로 파일 보내기…를 사용합니다.",
+  f5_t:"링크와 텍스트",f5_p:"iPhone에서 보낸 URL과 텍스트는 클립보드에 복사됩니다. 링크는 자동으로 열리지 않습니다.",
+  f6_t:"원클릭 WinUSB 설정",f6_p:"Windows 기본 <code>winusb.inf</code>를 연결합니다. <b>일반 Wi-Fi 복귀</b>를 누르면 한 번에 되돌립니다.",
+  f7_t:"조용히 동작",f7_p:"Dynamic Island 스타일 바를 쓰는 트레이 앱입니다. PC의 유선 랜과 내장 Wi-Fi는 건드리지 않습니다.",
+  f8_t:"4개 언어 네이티브 UI",f8_p:"영어, 한국어, 일본어, 중국어 간체. Windows 표시 언어를 따릅니다.",
+  hw_note:"<b>하드웨어가 필요합니다.</b> 실행하는 동안 지원되는 전용 USB Wi-Fi 동글이 꽂혀 있어야 합니다. WinDrop용으로 전환한 동글은 AirDrop만 담당하며(인터넷 어댑터가 아님), <b>일반 Wi-Fi 복귀</b>를 누르면 돌아옵니다.",
+  qs_h:"빠른 시작",qs_p:"세 단계면 됩니다. Windows 10(2004 이상) 또는 Windows 11 x64와 지원되는 동글 하나가 필요합니다.",
+  qs1_t:"WinDrop 설치",qs1_p:"<code>Setup.exe</code>를 실행하거나 포터블 빌드의 압축을 풀고, 지원되는 USB Wi-Fi 동글을 꽂습니다.",
+  qs2_t:"동글 설정(처음 한 번)",qs2_p:"트레이 아이콘 → <b>Wi-Fi 동글 설정…</b> → <b>WinDrop 설정</b>을 누르고 Windows 관리자 권한을 승인합니다.",
+  qs3_t:"AirDrop",qs3_p:"<b>iPhone → PC:</b> 공유 → AirDrop → WinDrop PC를 누르고 PC에서 <b>수락</b>을 클릭합니다. <b>PC → iPhone:</b> 먼저 iPhone의 AirDrop 수신을 <b>모든 사람에 대해 10분 동안</b>으로 설정(제어 센터 또는 설정 → 일반 → AirDrop)한 뒤, Island에 파일을 끌어다 놓고 iPhone을 선택해 휴대폰에서 수락합니다.",
+  qs_note:"Windows PC는 Apple 연락처에 없으므로, PC → iPhone에서는 iOS에 미리보기 썸네일 없이 텍스트만 있는 수락 알림이 표시됩니다.",
+  cs_h:"검증된 USB Wi-Fi 칩셋",cs_p:"아래 칩셋 기반의 USB 어댑터라면 사용할 수 있습니다. 같은 모델명도 하드웨어 리비전마다 칩이 다를 수 있으니 VID:PID를 확인하세요.",
+  cs_note:"<b>제대로 된 실사용 속도(3~4+ MB/s)를 내려면 5 GHz 지원 USB Wi-Fi 랜카드가 필요합니다.</b> 2.4 GHz 전용 동글은 속도가 크게 떨어져 기본 연결 확인용으로만 권장합니다.",
+  th_chip:"칩셋",th_vendor:"제조사",th_gen:"세대",
+  in_h:"설치",in_p:"GitHub Releases에서 받으세요. 태그 버전마다 두 빌드와 <code>SHA256SUMS.txt</code>가 함께 게시됩니다.",
+  in1_t:"Setup.exe",in_rec:"권장",in1_p:"관리자 권한 없이 사용자 단위로 설치됩니다. 시작 메뉴 항목과 선택형 자동 시작을 제공합니다.",
+  in2_t:"Portable.zip",in2_p:"원하는 곳에 압축을 풀고 <code>windrop-ui.exe</code>를 실행하세요. 설치되는 것은 없습니다.",
+  dl_note:"이 오픈소스 릴리스는 코드 서명이 없어 처음 실행할 때 Windows SmartScreen 경고가 뜰 수 있습니다(<i>추가 정보 → 실행</i>). 내려받은 파일은 <code>SHA256SUMS.txt</code>와 GitHub 빌드 출처 증명으로 검증할 수 있습니다.",
+  demo_h:"데모 영상",demo_p:"짧은 루프부터 내부 동작까지 담은 무음 영상입니다.",
+  tr_all:"트레일러 모음 열기",
+  tr:[["대표","대표 트레일러"],["실제 흐름","수신·전송 실제 흐름"],["내부 구조","내부 구조: AWDL"],["칩셋","개발 키트와 칩셋 라인업"],["짧은 루프","짧은 히어로 루프"]],
+  ft_lic:"GPL-2.0-or-later 라이선스로 배포됩니다. 자세한 내용은 LICENSE와 THIRD_PARTY_LICENSES.md를 참고하세요.",
+  ft_tm:"WinDrop은 독립적인 오픈소스 프로젝트이며 Apple Inc.와 제휴, 보증, 후원 관계가 없습니다. Apple 및 AirDrop은 미국 및 기타 국가에 등록된 Apple Inc.의 상표이며, 호환성을 설명하기 위한 지명적 공정 사용(nominative fair use) 목적으로만 언급됩니다."
+},
+ja:{
+  nav_shots:"スクリーンショット",nav_features:"機能",nav_qs:"クイックスタート",nav_chipsets:"チップセット",nav_install:"導入",
+  tagline:"Windows 向けネイティブ AirDrop。5&nbsp;GHz AWDL で iPhone から受信でき、iPhone 側のインストールは不要です。",
+  badge_chips:"検証済みチップセット 5 種",
+  cta_setup:"セットアップ (.exe) をダウンロード",cta_portable:"ポータブル (.zip)",cta_gh:"GitHub で見る",
+  showcase_alt:"WinDrop Dynamic Island UI（日本語）",
+  showcase_cap:"WinDrop ダイナミックアイランド UI — 受信・送信・ワンクリックドングル設定",
+  cap_h:"実際のワークフロー",
+  c1_t:"iPhone → PC",c1_tag:"主要",c1_alt:"iPhone から PC へ：AirDrop シートと Windows の受信画面",
+  c1_p:"iPhone で共有 → AirDrop → <b>WinDrop PC</b> を選ぶと、Windows 側の Dynamic Island に受信状況が表示されます。",
+  c2_t:"PC → iPhone",c2_tag:"ドラッグ＆ドロップ",c2_alt:"PC から iPhone へ：Windows の送信画面と iPhone の承諾通知",
+  c2_p:"Island にファイルをドロップして iPhone を選びます。事前に iPhone を<b>すべての人（10分間のみ）</b>に設定してください。iOS にはプレビュー用サムネールのない、テキストのみの承諾通知が表示されます。",
+  st_h:"アプリの各状態",s1:"受信リクエスト",s2:"受信中",s3:"ドングル設定",
+  ft_h:"主な機能",ft_p:"iPhone からの受信が、完全ネイティブの主要な経路です。送り返しは補助的な機能です。",
+  f1_t:"ネイティブ共有シート",f1_p:"iPhone の AirDrop 共有シートに PC が現れます。iPhone 側のインストールは不要です。",
+  f2_t:"高速な 5 GHz AWDL",f2_p:"実測で RTL8832BU は最大 4.49 MB/s、MT7921AU は 4.0 MB/s。クラウドもルーターも不要です。",
+  f3_t:"まず承諾",f3_p:"すべてのリクエストは<b>承諾</b>をクリックするまで進みません。ファイルは <code>Downloads\\AirDrop</code> に保存されます。",
+  f4_t:"送り返し",f4_p:"フローティングバーにファイルやフォルダーをドロップするか、トレイ → iPhone にファイルを送信… を使います。",
+  f5_t:"リンクとテキスト",f5_p:"iPhone から送った URL やテキストはクリップボードにコピーされます。リンクが自動で開くことはありません。",
+  f6_t:"ワンクリック WinUSB 設定",f6_p:"Windows 標準の <code>winusb.inf</code> を割り当てます。<b>通常 Wi-Fi に戻す</b>でワンクリックで元に戻せます。",
+  f7_t:"邪魔をしない",f7_p:"Dynamic Island 風のバーを持つトレイアプリです。PC 本体の有線 LAN / Wi-Fi には触れません。",
+  f8_t:"4 言語のネイティブ UI",f8_p:"英語・韓国語・日本語・簡体字中国語。Windows の表示言語に従います。",
+  hw_note:"<b>ハードウェアが必要です。</b>実行中は、対応する専用の USB Wi-Fi ドングルを挿しておく必要があります。WinDrop 用に切り替えたドングルは AirDrop 専用で（インターネット用アダプターではありません）、<b>通常 Wi-Fi に戻す</b>で元に戻せます。",
+  qs_h:"クイックスタート",qs_p:"3 ステップです。Windows 10（2004 以降）または Windows 11 の x64 と、対応ドングル 1 本が必要です。",
+  qs1_t:"WinDrop を入手",qs1_p:"<code>Setup.exe</code> を実行するかポータブル版を展開し、対応する USB Wi-Fi ドングルを挿します。",
+  qs2_t:"ドングルを設定（初回のみ）",qs2_p:"トレイアイコン → <b>Wi-Fi ドングル設定…</b> → <b>WinDrop 用に設定</b>を選び、Windows の管理者権限を承認します。",
+  qs3_t:"AirDrop",qs3_p:"<b>iPhone → PC：</b>共有 → AirDrop → WinDrop PC を選び、PC で<b>承諾</b>をクリックします。<b>PC → iPhone：</b>先に iPhone の AirDrop 受信を<b>すべての人（10分間のみ）</b>にし（コントロールセンターまたは設定 → 一般 → AirDrop）、Island にファイルをドロップして iPhone を選び、iPhone で承諾します。",
+  qs_note:"Windows PC は Apple の連絡先に登録されていないため、PC → iPhone では、iOS にプレビュー用サムネールのない、テキストのみの承諾通知が表示されます。",
+  cs_h:"検証済みの USB Wi-Fi チップセット",cs_p:"以下のチップセットを搭載した USB アダプターで利用できます。同じ型番でもリビジョンでチップが違うことがあるため、VID:PID をご確認ください。",
+  cs_note:"<b>実用的な転送速度（3〜4+ MB/s）を得るには 5 GHz 対応の USB Wi-Fi アダプターが必要です。</b> 2.4 GHz 専用ドングルは低速のため動作確認向けです。",
+  th_chip:"チップセット",th_vendor:"メーカー",th_gen:"世代",
+  in_h:"インストール",in_p:"GitHub Releases から入手できます。タグ付きバージョンでは両方のビルドと <code>SHA256SUMS.txt</code> が公開されます。",
+  in1_t:"Setup.exe",in_rec:"推奨",in1_p:"管理者権限なしでユーザー単位にインストールします。スタートメニュー項目と任意の自動起動に対応します。",
+  in2_t:"Portable.zip",in2_p:"好きな場所に展開して <code>windrop-ui.exe</code> を実行します。何もインストールされません。",
+  dl_note:"このオープンソースのリリースはコード署名されていないため、初回起動時に Windows SmartScreen の警告が出ることがあります（<i>詳細情報 → 実行</i>）。ダウンロードは <code>SHA256SUMS.txt</code> と GitHub のビルド来歴証明で検証できます。",
+  demo_h:"デモ動画",demo_p:"短いループから内部の仕組みまで、音声なしの映像です。",
+  tr_all:"トレーラー一覧を開く",
+  tr:[["メイン","メイントレーラー"],["実際の流れ","受信と送信の実際の流れ"],["内部構造","内部構造:AWDL"],["チップ","開発キットとチップセット"],["短いループ","ヒーローループ(短尺)"]],
+  ft_lic:"GPL-2.0-or-later ライセンスで提供されています。詳細は LICENSE と THIRD_PARTY_LICENSES.md をご覧ください。",
+  ft_tm:"WinDrop は独立したオープンソースプロジェクトであり、Apple Inc. との提携・承認・後援関係はありません。Apple および AirDrop は、米国およびその他の国で登録された Apple Inc. の商標です。互換性を説明する目的に限り、指示的な公正使用(nominative fair use)として記載しています。"
+},
+zh:{
+  nav_shots:"截图",nav_features:"特性",nav_qs:"快速上手",nav_chipsets:"芯片组",nav_install:"安装",
+  tagline:"适用于 Windows 的原生 AirDrop（隔空投送）。通过 5&nbsp;GHz AWDL 接收 iPhone 的文件，手机上无需安装任何东西。",
+  badge_chips:"5 款已验证芯片组",
+  cta_setup:"下载安装程序 (.exe)",cta_portable:"便携版 (.zip)",cta_gh:"在 GitHub 上查看",
+  showcase_alt:"WinDrop Dynamic Island UI（简体中文）",
+  showcase_cap:"WinDrop 灵动岛界面 — 接收、发送与一键网卡配置",
+  cap_h:"真实工作流程",
+  c1_t:"iPhone → PC",c1_tag:"主要",c1_alt:"iPhone 到 PC：AirDrop 面板与 Windows 接收画面",
+  c1_p:"在 iPhone 上选择 分享 → AirDrop → <b>WinDrop PC</b>，Windows 端的 Dynamic Island 会显示接收进度。",
+  c2_t:"PC → iPhone",c2_tag:"拖放发送",c2_alt:"PC 到 iPhone：Windows 发送画面与 iPhone 接受提示",
+  c2_p:"把文件拖到 Island 上并选择 iPhone。请先将 iPhone 设为<b>所有人（10 分钟）</b>；iOS 只会显示纯文字的接受提示，不带预览缩略图。",
+  st_h:"各个应用状态",s1:"收到请求",s2:"接收中",s3:"网卡设置",
+  ft_h:"核心特性",ft_p:"从 iPhone 接收是主要的、完全原生的路径；发送回去是次要功能。",
+  f1_t:"原生分享面板",f1_p:"你的电脑会出现在 iPhone 的隔空投送面板中，手机上无需安装任何东西。",
+  f2_t:"高速 5 GHz AWDL",f2_p:"实测 RTL8832BU 最高 4.49 MB/s，MT7921AU 为 4.0 MB/s。无需云端，也无需路由器。",
+  f3_t:"先确认再接收",f3_p:"每个请求都需要你点击<b>接受</b>。文件保存到 <code>Downloads\\AirDrop</code>。",
+  f4_t:"发送回去",f4_p:"把文件或文件夹拖到悬浮栏上，或使用托盘 → 发送文件到 iPhone…",
+  f5_t:"链接与文字",f5_p:"从 iPhone 发来的 URL 和文字会复制到剪贴板。链接不会被自动打开。",
+  f6_t:"一键 WinUSB 配置",f6_p:"绑定 Windows 自带的 <code>winusb.inf</code>。点击<b>恢复普通 Wi-Fi</b>即可一键还原。",
+  f7_t:"不打扰你",f7_p:"带有 Dynamic Island 风格悬浮栏的托盘应用。电脑自身的有线网络和 Wi-Fi 不受影响。",
+  f8_t:"4 种语言的原生界面",f8_p:"英语、韩语、日语和简体中文，跟随 Windows 显示语言。",
+  hw_note:"<b>需要硬件。</b>运行期间需要插着一枚受支持的专用 USB 无线网卡。切换给 WinDrop 之后，网卡只负责 AirDrop（不能当作上网网卡），点击<b>恢复普通 Wi-Fi</b>即可还原。",
+  qs_h:"快速上手",qs_p:"只需三步。需要 Windows 10（2004 或更高版本）或 Windows 11 x64，以及一枚受支持的网卡。",
+  qs1_t:"安装 WinDrop",qs1_p:"运行 <code>Setup.exe</code>（或解压便携版），并插入受支持的 USB 无线网卡。",
+  qs2_t:"配置网卡（仅需一次）",qs2_p:"托盘图标 → <b>Wi-Fi 网卡设置…</b> → <b>设为 WinDrop</b>，然后批准 Windows 管理员权限提示。",
+  qs3_t:"AirDrop",qs3_p:"<b>iPhone → PC：</b>分享 → AirDrop → WinDrop PC，然后在电脑上点击<b>接受</b>。<b>PC → iPhone：</b>先将 iPhone 的隔空投送接收设为<b>所有人（10 分钟）</b>（控制中心或 设置 → 通用 → 隔空投送），再把文件拖到 Island 上，选择 iPhone，并在手机上点按接受。",
+  qs_note:"Windows PC 不在 Apple 通讯录中，因此 PC → iPhone 时，iOS 只会显示纯文字的接受提示，不带媒体预览缩略图。",
+  cs_h:"已验证的 USB 无线网卡芯片组",cs_p:"基于以下芯片组的 USB 网卡均可使用。同一型号在不同硬件版本中可能使用不同芯片，请核对 VID:PID。",
+  cs_note:"<b>要获得实用的传输速度（3–4+ MB/s），请使用支持 5 GHz 的 USB Wi-Fi 网卡。</b> 仅支持 2.4 GHz 的网卡速度较慢，仅适合基础连通测试。",
+  th_chip:"芯片组",th_vendor:"厂商",th_gen:"世代",
+  in_h:"安装",in_p:"请从 GitHub Releases 下载。每个标签版本都会同时发布两种构建以及 <code>SHA256SUMS.txt</code>。",
+  in1_t:"Setup.exe",in_rec:"推荐",in1_p:"按用户安装，无需管理员权限。带开始菜单项和可选的开机自启。",
+  in2_t:"Portable.zip",in2_p:"解压到任意位置并运行 <code>windrop-ui.exe</code>，不会安装任何东西。",
+  dl_note:"这个开源发行版没有代码签名，首次运行时 Windows SmartScreen 可能会弹出警告（<i>更多信息 → 仍要运行</i>）；可通过 <code>SHA256SUMS.txt</code> 和 GitHub 构建来源证明校验下载文件。",
+  demo_h:"演示视频",demo_p:"从简短循环到内部原理的无声短片。",
+  tr_all:"打开预告片合集",
+  tr:[["旗舰","旗舰预告片"],["实际流程","接收与发送的实际流程"],["内部原理","内部原理:AWDL"],["芯片组","开发套件与芯片组阵容"],["短循环","简短主视觉循环"]],
+  ft_lic:"基于 GPL-2.0-or-later 许可证发布。详情请参阅 LICENSE 和 THIRD_PARTY_LICENSES.md。",
+  ft_tm:"WinDrop 是独立的开源项目，与 Apple Inc. 无任何隶属、认可或赞助关系。Apple 和 AirDrop 是 Apple Inc. 在美国及其他国家/地区注册的商标，在此仅为说明兼容性而提及（指示性合理使用，nominative fair use）。"
+}
+};
+var TITLE={
+  en:"WinDrop — AirDrop for Windows, iPhone → PC",
+  ko:"WinDrop — Windows용 AirDrop, iPhone → PC",
+  ja:"WinDrop — Windows 向け AirDrop、iPhone → PC",
+  zh:"WinDrop — Windows 隔空投送,iPhone → PC"
+};
+
+var tabs=document.getElementById("tabs");
+var vid=document.getElementById("trVideo");
+var cap=document.getElementById("trCap");
+var shot=document.getElementById("showcase");
+var cur=0, lang="en";
+
+TR.forEach(function(t,i){
+  var b=document.createElement("button");
+  b.type="button";b.setAttribute("role","tab");
+  b.onclick=function(){select(i,true)};
+  tabs.appendChild(b);
+});
+
+// Videos never autoplay: only metadata is preloaded, and playback
+// starts only after the visitor clicks a tab or the play button.
+function select(i,play){
+  cur=i;
+  var src="./trailers_open/"+TR[i].file;
+  if(vid.getAttribute("src")!==src){vid.setAttribute("src",src);vid.load();}
+  if(play){var p=vid.play();if(p&&p.catch)p.catch(function(){});}
+  for(var k=0;k<tabs.children.length;k++)tabs.children[k].setAttribute("aria-selected",k===i?"true":"false");
+  cap.textContent=I18N[lang].tr[i][1];
+}
+
+function apply(l){
+  if(!I18N[l])l="en";
+  lang=l;
+  var d=I18N[l];
+  document.documentElement.lang=l==="zh"?"zh-Hans":l;
+  document.querySelectorAll("[data-i18n]").forEach(function(el){
+    var v=d[el.getAttribute("data-i18n")];
+    if(typeof v==="string")el.innerHTML=v;
+  });
+  document.querySelectorAll("[data-i18n-alt]").forEach(function(el){
+    var v=d[el.getAttribute("data-i18n-alt")];
+    if(typeof v==="string")el.setAttribute("alt",v.replace(/<[^>]+>/g,""));
+  });
+  shot.setAttribute("src","./assets/showcase-"+l+".png");
+  for(var k=0;k<tabs.children.length;k++)tabs.children[k].textContent=d.tr[k][0];
+  cap.textContent=d.tr[cur][1];
+  document.querySelectorAll(".lang button").forEach(function(b){
+    b.setAttribute("aria-pressed",b.getAttribute("data-lang")===l?"true":"false");
+  });
+  document.title=TITLE[l];
+  try{localStorage.setItem("windrop_lang",l)}catch(e){}
+}
+
+document.querySelectorAll(".lang button").forEach(function(b){
+  b.onclick=function(){apply(b.getAttribute("data-lang"))};
+});
+
+// Initial language: saved choice, else browser language
+var saved=null;
+try{saved=localStorage.getItem("windrop_lang")}catch(e){}
+var nav=(navigator.language||"en").toLowerCase().slice(0,2);
+lang=I18N[saved]?saved:(I18N[nav]?nav:"en");
+
+// GitHub links derived from the Pages URL (user.github.io/repo/)
+(function(){
+  var m=location.hostname.match(/^([^.]+)\.github\.io$/),seg=location.pathname.split("/")[1];
+  if(m&&seg){
+    var base="https://github.com/"+m[1]+"/"+seg;
+    ["dlSetup","dlPortable","dlSetup2","dlPortable2"].forEach(function(id){
+      document.getElementById(id).href=base+"/releases/latest";
+    });
+    document.getElementById("repoLink").href=base;
+  }
+})();
+
+select(0,false);
+apply(lang);
+})();
+</script>
+</body>
+</html>
